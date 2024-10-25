@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>tutorial – Python Tutorial</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  
+<style type="text/css">
+/* Container für das gesamte Layout */
+/* Gesamt-Container */
+.quarto-container {
+  display: flex; /* Flexbox für horizontale Anordnung */
+  max-width: 2100px;
+  margin: 0 auto; /* Zentrierung des Containers */
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Linke Sidebar */
+#quarto-sidebar.sidebar {
+  order: 1; /* Linke Sidebar soll als erstes erscheinen */
+  flex: 0 0 250px; /* Feste Breite */
+  box-sizing: border-box;
+}
+
+/* Hauptinhalt */
+#quarto-document-content.content {
+  order: 2; /* Hauptinhalt kommt nach der linken Sidebar */
+  flex: 1; /* Hauptinhalt nimmt den restlichen Platz ein */
+  box-sizing: border-box;
+}
+
+/* Rechte Sidebar (Margin Sidebar) */
+#quarto-margin-sidebar.sidebar {
+  order: 3; /* Rechte Sidebar soll als letztes erscheinen */
+  flex: 0 0 250px; /* Feste Breite */
+  box-sizing: border-box;
+}
+
+.monaco-editor pre {
+  background-color: unset !important;
+}
+
+.qpyodide-editor-toolbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.qpyodide-editor-toolbar-left-buttons, .qpyodide-editor-toolbar-right-buttons {
+  display: flex;
+}
+
+.qpyodide-non-interactive-loading-container.qpyodide-cell-needs-evaluation, .qpyodide-non-interactive-loading-container.qpyodide-cell-evaluated {
+  justify-content: center;
+  display: flex;
+  background-color: rgba(250, 250, 250, 0.65);
+  border: 1px solid rgba(233, 236, 239, 0.65);
+  border-radius: 0.5rem;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.qpyodide-r-project-logo {
+  color: #2767B0; /* R Project's blue color */
+}
+
+.qpyodide-icon-status-spinner {
+  color: #7894c4;
+}
+
+.qpyodide-icon-run-code {
+  color: #0d9c29
+}
+
+.qpyodide-output-code-stdout {
+  color: #111;
+}
+
+.qpyodide-output-code-stderr {
+  color: #db4133;
+}
+
+.qpyodide-editor {
+  border: 1px solid #EEEEEE;
+}
+
+
+
+
+.qpyodide-button {
+  background-color: #EEEEEE;
+  display: inline-block;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  text-align: center;
+  color: #000;
+  border-color: #dee2e6;
+  border: 1px solid rgba(0,0,0,0);
+  padding: 0.375rem 0.75rem;
+  font-size: .9rem;
+  border-radius: 0.25rem;
+  transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+.qpyodide-button:hover {
+  color: #000;
+  background-color: #d9dce0;
+  border-color: #c8ccd0;
+}
+
+.qpyodide-button:disabled,.qpyodide-button.disabled,fieldset:disabled .qpyodide-button {
+  pointer-events: none;
+  opacity: .65
+}
+
+.qpyodide-button-reset {
+  color: #696969; /*#4682b4;*/
+}
+
+.qpyodide-button-copy {
+  color: #696969;
+}
+
+.qpyodide-button-feedback {
+  color: #696969;
+}
+
+
+/* Custom styling for RevealJS Presentations*/
+
+/* Reset the style of the interactive area */
+.reveal div.qpyodide-interactive-area {
+  display: block;
+  box-shadow: none;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+} 
+
+/* Provide space to entries */
+.reveal div.qpyodide-output-code-area pre div {
+  margin: 1px 2px 1px 10px;
+}
+
+/* Collapse the inside code tags to avoid extra space between line outputs */
+.reveal pre div code.qpyodide-output-code-stdout, .reveal pre div code.qpyodide-output-code-stderr {
+  padding: 0;
+  display: contents;
+}
+
+.reveal pre div code.qpyodide-output-code-stdout {
+  color: #111;
+}
+
+.reveal pre div code.qpyodide-output-code-stderr {
+  color: #db4133;
+}
+
+
+/* Create a border around console and output (does not effect graphs) */
+.reveal div.qpyodide-console-area {
+  border: 1px solid #EEEEEE;
+  box-shadow: 2px 2px 10px #EEEEEE;
+}
+
+/*Set the color of the feedback-area div */
+.qpyodide-output-feedback-area {
+  background-color:darksalmon;
+  color: black;
+}
+
+/*Set the padding of the feedback-area div */
+.qpyodide-output-feedback-area.has-content {
+  padding: 10px;
+}
+
+/*Set the border of the output-code-area div */
+.qpyodide-output-code-area.has-content {
+  border: 2px solid black;
+  padding: 10px;
+}
+
+/* Cap output height and allow text to scroll */
+/* TODO: Is there a better way to fit contents/max it parallel to the monaco editor size? */
+.reveal div.qpyodide-output-code-area pre {
+  max-height: 400px;
+  overflow: scroll;
+}
+</style>
+<script type="module">
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the webR settings that should be used
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.25.0/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }, 
+  stdout: (text) => {qpyodideAddToOutputArray(text, "out");},
+  stderr: (text) => {qpyodideAddToOutputArray(text, "error");}
+}
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"print(4+5)\nprint(8-9)\nprint(4/3)\nprint(3*4)","id":1},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"print(4+5); print(8-9); print(4/3); print(3*4)","id":2},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"# This is a comment.\n# Texts starting with a hashtag (#) are ignored by Python.\n\"\"\"\nIf you want to write comments over several lines, you can put the text in three inverted commas.\nComments are great for explaining your code (to yourself and others)!\nAdd your own examples to this code block!\n\"\"\"\nprint(-2.3+1.26)\nprint(8**9)\nprint(4.5**3/2)\nprint(4.5**(3/2))","id":3},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 7 \nprint(a)","id":4},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 4 \nb = 5  \nprint(a+b)\nprint(a*b)\nprint(a/3)\nprint(a-b)","id":5},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 4 \nprint(a)\na = 7 + a\nprint(a)","id":6},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"# Programme for calculating the average speed\ns0 = 13157.6 # Odometer reading at the beginning\ns1 = 13160.0 # Odometer reading at 1st measurement\nt1 = 4 # Minutes from start of journey at 1st measurement\ns2 = 13177.4 # Odometer reading at 2nd measurement\nt2 = 16 # minutes from start of journey at 2nd measurement\ns3 = 13267.4 # Odometer reading at 3rd measurement\nt3 = 64 # minutes from start of journey at 3rd measurement\n# Average speed in km/h in ...\nv1 = (s1 - s0) / (t1 / 60) # ... 1st interval\nv2 = (s2 - s1) / ((t2 - t1) / 60) # ... 2nd interval\nv3 = (s3 - s2) / ((t3 - t2) / 60) # ... 3rd interval\nv_average = (s3 - s0) / (t3 / 60) # Total\nprint(v1)\nprint(v2)\nprint(v3)\nprint(\"Average: {} km/h\".format(v_average))","id":7},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nprint(a)\nb = 1.5\nprint(a*b)\nprint(a/b)","id":8},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nb = 5\nprint (a/b)","id":9},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nif a==15:\n  print (\"true\")\nelse: \n  print (\"false\")","id":10},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nb = \"hello\"\nprint(type(a).__name__)\nprint(type(b).__name__)","id":11},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"list = [2, -4, 5, 9, 12]\nprint(list)\nprint(list[4])","id":12},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"list = [2, -4, 5, 9, 12]\nprint(list[-1])","id":13},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"List = []\nList.append(4) # .append(x) appends the element x to the end of the list.\nList.append(-7)\nprint(List)\nList[1]=-9 # change the second value\nprint(List)","id":14},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"","id":15},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"List = [7, -3, -2, 11, 3]\nprint(List)\nList.pop(3) # .pop(i) deletes the element with index i.\nprint(List)\nList.insert(2,-4) # .insert(i, x) inserts the element x so that it receives the index i.\nprint(List)","id":16},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nb = 20\nif a>=b:\n    print(\"a is greater than or equal to b\")\nelse: \n    print(\"b is greater than a\")","id":17},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"","id":18},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 25 \nb = 20\nif a==b:\n    print(\"a is equal to b\")\nelif a>b: \n    print(\"a is greater than b\")\nelse: \n    print(\"b is greater than a\")","id":19},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 20 \nb = 20\nif a==b:\n    print(\"Case distinctions are super\")","id":20},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nb = 20\nwhile a<b: \n    a = a+1 #Loop instructions are always indented. This is usually done automatically\n    print(a)","id":21},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nb = 20\nfor i in range (a,b): \n    print(i+1)","id":22},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nb = 20\nfor i in range(a,b,2): \n    print(i+1)","id":23},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"list = [\"blue\", \"purple\", \"red\", \"yellow\", \"red\", \"purple\", \"green\", \"red\"]\nx=0\nfor i in list: \n    if i==\"red\":\n        x+=1\nprint(x)\n\nfor i in list: \n    if i==\"purple\":\n        print(i)","id":24},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"fak = 1\nk = 1 \nn = 7","id":25},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"# Syntax of an empty dictionary\nmy_dict = {}\n\n# A dictionary with data\nstudent = {\n    \"name\": \"Anna\",\n    \"age\": 21,\n    \"subject\": \"computer science\"\n}\nprint(student)","id":26},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"student = {\n    \"name\": \"Anna\",\n    \"age\": 21,\n    \"subject\": \"computer science\"\n}\n# Access to the value with the key \"name\"\nprint(student[\"name\"])  \n\n# Access the value with the key \"age\"\nprint(student[\"age\"])\n\n# Change the value for the key \"age\"\nstudent[\"age\"] = 22\nprint(student[\"age\"])","id":27},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"student = {\n    \"name\": \"Anna\",\n    \"age\": 21,\n    \"subject\": \"computer science\"\n}\n\n# Add a new key\nstudent[\"graduationYear\"] = 2024\nprint(student)\n\n# Remove an entry with del\ndel student[\"subject\"]\nprint(student)\n\n# Remove with pop() (returns the removed value)\ngraduationYear = student.pop(\"graduationYear\")\nprint(graduationYear)","id":28}];
+
+/* Set variable for backend 
+for Groq Server: "groq"
+for flask Server: "flask"*/
+globalThis.backend = "groq";
+
+/* Set if there should be a button for feedback
+with feedback button: true
+without feedback button: false */
+globalThis.feedback = true;
+
+</script>
+<script type="module">
+// Declare startupMessageqpyodide globally
+globalThis.qpyodideStartupMessage = document.createElement("p");
+
+// Function to set the button text
+globalThis.qpyodideSetInteractiveButtonState = function(buttonText, enableCodeButton = true) {
+  document.querySelectorAll(".qpyodide-button-run").forEach((btn) => {
+    btn.innerHTML = buttonText;
+    btn.disabled = !enableCodeButton;
+  });
+  document.querySelectorAll(".qpyodide-button-feedback").forEach((btn) => {
+    btn.disabled = !enableCodeButton;
+  });
+}
+
+// Function to update the status message in non-interactive cells
+globalThis.qpyodideUpdateStatusMessage = function(message) {
+  document.querySelectorAll(".qpyodide-status-text.qpyodide-cell-needs-evaluation").forEach((elem) => {
+    elem.innerText = message;
+  });
+}
+
+// Function to update the status message
+globalThis.qpyodideUpdateStatusHeader = function(message) {
+  qpyodideStartupMessage.innerHTML = `
+    <i class="fa-solid fa-spinner fa-spin qpyodide-icon-status-spinner"></i>
+    <span>${message}</span>`;
+}
+
+// Function that attaches the document status message
+function qpyodideDisplayStartupMessage(showStartupMessage) {
+  if (!showStartupMessage) {
+    return;
+  }
+
+  // Get references to header elements
+  const headerHTML = document.getElementById("title-block-header");
+  const headerRevealJS = document.getElementById("title-slide");
+
+  // Create the outermost div element for metadata
+  const quartoTitleMeta = document.createElement("div");
+  quartoTitleMeta.classList.add("quarto-title-meta");
+
+  // Create the first inner div element
+  const firstInnerDiv = document.createElement("div");
+  firstInnerDiv.setAttribute("id", "qpyodide-status-message-area");
+
+  // Create the second inner div element for "Pyodide Status" heading and contents
+  const secondInnerDiv = document.createElement("div");
+  secondInnerDiv.setAttribute("id", "qpyodide-status-message-title");
+  secondInnerDiv.classList.add("quarto-title-meta-heading");
+  secondInnerDiv.innerText = "";
+
+  // Create another inner div for contents
+  const secondInnerDivContents = document.createElement("div");
+  secondInnerDivContents.setAttribute("id", "qpyodide-status-message-body");
+  secondInnerDivContents.classList.add("quarto-title-meta-contents");
+
+  
+    // Create the third inner div element for "ApiKey" 
+    const thirdInnerDiv = document.createElement("div");
+    thirdInnerDiv.setAttribute("id", "qpyodide-enter-apiKey");
+    thirdInnerDiv.classList.add("quarto-title-meta-input");
+    thirdInnerDiv.innerText = "";
+
+    if (globalThis.backend == "groq"){
+    var apiKeyInput = document.createElement('input');
+    apiKeyInput.type = 'text';
+    apiKeyInput.id = `apiKeyInput`;
+    apiKeyInput.placeholder = 'Enter your Groq API Key'; 
+    apiKeyInput.style.width = '600px'; // Adjust width as needed
+
+    // Create the save button
+    var saveButton = document.createElement('button');
+    saveButton.id = 'saveApiKeyButton';
+    saveButton.className = 'btn  btn-default qpyodide-button qpyodide-button-saveKey';
+    saveButton.type = 'button';
+    saveButton.innerText = 'Save API Key';
+    saveButton.style.marginLeft = '10px'; // Adds space between input and button
+
+    // Add event listener to the button to save the API key in session storage
+    saveButton.addEventListener('click', function() {
+      var groqApiKey = apiKeyInput.value;
+      if (groqApiKey) {
+          sessionStorage.setItem('groqApiKey', groqApiKey);
+          alert('API Key saved successfully!');
+      } else {
+          alert('Please enter a valid API Key.');
+      }
+    });
+
+    // Append the input field and save button to the div
+    thirdInnerDiv.appendChild(apiKeyInput);
+    thirdInnerDiv.appendChild(saveButton);
+    }
+
+  // Describe the Pyodide state
+  qpyodideStartupMessage.innerText = "Please wait. Python interpreter is loading. Status: 🟡 Loading...";
+  qpyodideStartupMessage.setAttribute("id", "qpyodide-status-message-text");
+  // Add `aria-live` to auto-announce the startup status to screen readers
+  qpyodideStartupMessage.setAttribute("aria-live", "assertive");
+
+  // Append the startup message to the contents
+  secondInnerDivContents.appendChild(qpyodideStartupMessage);
+
+  // Combine the inner divs and contents
+  firstInnerDiv.appendChild(secondInnerDiv);
+  firstInnerDiv.appendChild(secondInnerDivContents);
+  firstInnerDiv.appendChild(thirdInnerDiv);
+  quartoTitleMeta.appendChild(firstInnerDiv);
+
+  // Determine where to insert the quartoTitleMeta element
+  if (headerHTML || headerRevealJS) {
+    // Append to the existing "title-block-header" element or "title-slide" div
+    (headerHTML || headerRevealJS).appendChild(quartoTitleMeta);
+  } else {
+    // If neither headerHTML nor headerRevealJS is found, insert after "Pyodide-monaco-editor-init" script
+    const monacoScript = document.getElementById("qpyodide-monaco-editor-init");
+    const header = document.createElement("header");
+    header.setAttribute("id", "title-block-header");
+    header.appendChild(quartoTitleMeta);
+    monacoScript.after(header);
+  }
+}
+
+qpyodideDisplayStartupMessage(qpyodideShowStartupMessage);
+</script>
+<script type="module">
+// Create a logging setup
+globalThis.qpyodideMessageArray = []
+
+// Add messages to array
+globalThis.qpyodideAddToOutputArray = function(message, type) {
+  qpyodideMessageArray.push({ message, type });
+}
+
+// Function to reset the output array
+globalThis.qpyodideResetOutputArray = function() {
+  qpyodideMessageArray = [];
+}
+
+globalThis.qpyodideRetrieveOutput = function() {
+  return qpyodideMessageArray.map(entry => entry.message).join('\n');
+}
+
+// Start a timer
+const initializePyodideTimerStart = performance.now();
+
+// Encase with a dynamic import statement
+globalThis.qpyodideInstance = await import(
+  qpyodideCustomizedPyodideOptions.indexURL + "pyodide.mjs").then(
+   async({ loadPyodide }) => {
+
+    console.log("Start loading Pyodide");
+    
+    // Populate Pyodide options with defaults or new values based on `pyodide`` meta
+    let mainPyodide = await loadPyodide(
+      qpyodideCustomizedPyodideOptions
+    );
+    
+    // Setup a namespace for global scoping
+    // await loadedPyodide.runPythonAsync("globalScope = {}"); 
+
+    // Add matplotlib
+    await mainPyodide.loadPackage("matplotlib");
+
+    // Set the backend for matplotlib to be interactive.
+    await mainPyodide.runPythonAsync(`
+    import matplotlib
+    matplotlib.use("module://matplotlib_pyodide.html5_canvas_backend")
+    from matplotlib import pyplot as plt
+    `);
+
+    // Unlock interactive buttons
+    qpyodideSetInteractiveButtonState(
+      `<i class="fa-solid fa-play qpyodide-icon-run-code"></i> <span>Run Code</span>`, 
+      true
+    ); 
+
+    if (qpyodideShowStartupMessage) {
+      qpyodideStartupMessage.innerText = "Python interpreter: 🟢 Ready!"
+    }
+
+    // Assign Pyodide into the global environment
+    globalThis.mainPyodide = mainPyodide;
+
+    console.log("Completed loading Pyodide");
+    return mainPyodide;
+  }
+);
+
+// Stop timer
+const initializePyodideTimerEnd = performance.now();
+
+// Create a function to retrieve the promise object.
+globalThis._qpyodideGetInstance = function() {
+    return qpyodideInstance;
+}
+
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Python Tutorial</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Homepage</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./tutorial.html" aria-current="page"> 
+<span class="menu-text">Tutorial</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../de/tutorial.html"> 
+<span class="menu-text">Deutsch</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./../en/tutorial.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Homepage</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./../en/index.html#introduction" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./../en/index.html#what-is-python" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">What is Python?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./../en/index.html#how-can-i-use-python-in-this-tutorial" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How can I use Python in this tutorial?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Tutorial</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./../en/tutorial.html#basic-arithmetic-operations" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Basic arithmetic operations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./../en/tutorial.html#variables" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./../en/tutorial.html#datatypes" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Datatypes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./../en/tutorial.html#lists" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lists</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./../en/tutorial.html#conditions" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conditions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./../en/tutorial.html#loops" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Loops</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./../en/tutorial.html#dictionaries-1" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dictionaries</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#basic-arithmetic-operations" id="toc-basic-arithmetic-operations" class="nav-link active" data-scroll-target="#basic-arithmetic-operations">Basic arithmetic operations</a></li>
+  <li><a href="#variables" id="toc-variables" class="nav-link" data-scroll-target="#variables">Variables</a></li>
+  <li><a href="#datatypes" id="toc-datatypes" class="nav-link" data-scroll-target="#datatypes">Datatypes</a></li>
+  <li><a href="#lists" id="toc-lists" class="nav-link" data-scroll-target="#lists">Lists</a></li>
+  <li><a href="#conditions" id="toc-conditions" class="nav-link" data-scroll-target="#conditions">Conditions</a></li>
+  <li><a href="#loops" id="toc-loops" class="nav-link" data-scroll-target="#loops">Loops</a></li>
+  <li><a href="#dictionaries-1" id="toc-dictionaries-1" class="nav-link" data-scroll-target="#dictionaries-1">Dictionaries</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // Configure the Monaco Editor's loader
+  require.config({
+    paths: {
+      'vs': 'https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs'
+    }
+  });
+</script>
+
+
+
+
+<section id="basic-arithmetic-operations" class="level1">
+<h1>Basic arithmetic operations</h1>
+<p>Python can easily be used as an ordinary calculator. Simple arithmetic operations can be carried out with Python. An asterisk <code>*</code> is used for multiplication in Python. You can divide in Python with the slash <code>/</code>. The result is output using the <code>print()</code> command. You can see a few examples in the following code block. Press the <strong>RunCode</strong> button to execute the Python programme and display the results below the block.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>You can also write several instructions in one line by separating them with a semicolon <code>;</code>. In the output, however, each instruction appears on a new line.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>Try it out for yourself! Think up your own examples and write them in the code block or click on the <strong>AddNewCodeBlock</strong> button and write your own examples in the new code block. You can also test what happens when brackets are omitted or lines are left blank.</p>
+<p>To calculate powers in Python, write <code>x**n</code> for <span class="math inline">\(x^n\)</span>. Execute the next example code and try it yourself.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>Parenthesis is also very important in Python, as can be seen in the last two examples. Variables are very important for carrying out longer calculations, otherwise it quickly becomes confusing. In addition, results and numbers can be reused in other places with the help of variables. We will therefore deal with variables in the following. It is important to emphasise the difference to variables in mathematics.</p>
+</section>
+<section id="variables" class="level1">
+<h1>Variables</h1>
+<p>Firstly, take a look at the following code example.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>This is a variable assignment. The variables can be used for the calculation after the assignment. You can see a few examples in the following code:</p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>The following example illustrates the difference to variables in mathematics:</p>
+<div id="qpyodide-insertion-location-6"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>As you can see, variables can change or be reassigned. In Python, a variable always has the value that was last assigned to it. Complete the code example above so that <span class="math inline">\(a\)</span> receives a new value and output it.</p>
+<p>Instead of individual instructions, let’s take a look at an entire programme. Let’s imagine that we drive a long distance by car and note down the mileage of the vehicle at the start of the journey and at certain points during the journey together with the journey time so far. We can use this information to calculate the average speed of the entire journey and the partial intervals. A simple Python programme that does this for us is the following:</p>
+<div id="qpyodide-insertion-location-7"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>This example also shows that variables can have more than one letter. In Python, variables can also be defined by whole words, which is also useful to better understand the code with suitable variable names. However, variable names must not contain spaces and must not begin with a number!</p>
+<p>Try changing the code so that the calculation is extended by a 4th and 5th measurement. In the fourth measurement, the kilometre margin was at 13281km and 75 minutes after the start of the journey. In the fifth measurement, the mileage was 13334km and 119 minutes after the start of the journey. These calculations should also be output with the <code>print()</code> function.</p>
+</section>
+<section id="datatypes" class="level1">
+<h1>Datatypes</h1>
+<p>There are various data types that are differentiated in Python. Integers are called <strong>integers</strong>. Decimal numbers are called <strong>float</strong>. As soon as a decimal number occurs in a calculation, the result is also a float, even if it is actually an integer. You can see this in the following example:</p>
+<div id="qpyodide-insertion-location-8"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>The division always results in a floating point number, even if one integer is divided by another:</p>
+<div id="qpyodide-insertion-location-9"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>Another data type is the <strong>Boolean</strong>, which can only accept the values True or False. Execute the following code and change it so that “false” is the output.</p>
+<div id="qpyodide-insertion-location-10"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>In the example above, we used a comparison operator <code>==</code> to check for equality. If you want to check whether <span class="math inline">\(a\)</span> is not equal to a certain value, let’s say <span class="math inline">\(7\)</span>, use <code>a!=7</code>. Now rewrite the programme so that you query whether <span class="math inline">\(a\)</span> is not equal to <span class="math inline">\(8\)</span>. If this is the case, write “true”, if not, write “false”.</p>
+<p>If you do not know the data type of a value, you can display it with the <code>type</code> command. This works as follows on this website within the code environment:</p>
+<div id="qpyodide-insertion-location-11"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p><span class="math inline">\(a\)</span> is therefore of type integer and <span class="math inline">\(b\)</span> is a string. Strings are character strings and can contain all possible characters. They are generated using inverted commas. Everything within the inverted commas is output.</p>
+</section>
+<section id="lists" class="level1">
+<h1>Lists</h1>
+<p>In addition to the numerical data types, there are others in which several numbers can be represented in a set. These are called <strong>lists</strong> and can be created directly with numbers or left empty. Consider the following examples:</p>
+<div id="qpyodide-insertion-location-12"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>In the above example, a list of five numbers is initialised. The list and the fifth entry in the list are then output. The reason why we use <code>List[4]</code> and not <code>List[5]</code> is because the index of the list entries starts at zero. So the first list entry is at <code>List[0]</code> and the fifth at <code>List[4]</code>. The list entries can also be accessed backwards. Thus <code>List[-1]</code> is the last, <code>List[-2]</code> the penultimate and so on.</p>
+<div id="qpyodide-insertion-location-13"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>In the next example, we will create an empty list and then add two entries. We will then change one of the entries. Note the output:</p>
+<div id="qpyodide-insertion-location-14"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>Try it yourself and create a list with the entries <span class="math inline">\(2, -13, 6\)</span> and <span class="math inline">\(4\)</span>. Output the list. Change the second entry to a <span class="math inline">\(4\)</span> and print the new list.</p>
+<div id="qpyodide-insertion-location-15"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>There are also other list functions. For example, an element can be deleted from a list or inserted at a specific position. Consider the following example:</p>
+<div id="qpyodide-insertion-location-16"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+</section>
+<section id="conditions" class="level1">
+<h1>Conditions</h1>
+<p>We have already seen a case distinction in the data types. With a case distinction, you want to distinguish between two or more cases. You can use <code>if</code> queries to query conditions. Translated, this means “if <strong>x</strong>, make <strong>y</strong>, otherwise make <strong>z</strong>”. Consider the following example:</p>
+<div id="qpyodide-insertion-location-17"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>Please note: In Python, no brackets are required after <code>if</code>, unlike <code>print</code>. The reason for this is that <code>if</code> is a keyword, whereas <code>print</code> is a function. With functions, brackets are always required to pass the arguments!</p>
+<p>Try it out for yourself and write a code in which you differentiate between <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>. If <span class="math inline">\(a\)</span> is equal to <span class="math inline">\(b\)</span>, a corresponding text should be output and if they are different, a correspondingly different text should be output.</p>
+<div id="qpyodide-insertion-location-18"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>If you want to distinguish between more than two cases, you can use <code>elif</code> between <code>if</code> and <code>else</code>. This is the short version for <code>else if</code>. Consider the following code:</p>
+<div id="qpyodide-insertion-location-19"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>It is not always necessary to use if and else. You can also just use if if you don’t want to do anything in the else case:</p>
+<div id="qpyodide-insertion-location-20"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>Change the above code once and try out what happens if <span class="math inline">\(a\)</span> is not equal to <span class="math inline">\(b\)</span>.</p>
+</section>
+<section id="loops" class="level1">
+<h1>Loops</h1>
+<p>If a calculation is to be performed several times in succession, the code can be simplified. This is possible with the help of loops. A <code>while</code> loop repeats the code as long as a condition is true:</p>
+<div id="qpyodide-insertion-location-21"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>As you can see, in the example, the value of <span class="math inline">\(a\)</span> increases by <span class="math inline">\(1\)</span> and the loop ends when the value of <span class="math inline">\(a\)</span> is equal to the value of <span class="math inline">\(b\)</span>.</p>
+<p><strong>Attention!</strong> If <code>a=a+1</code> was not included in the loop, the loop would continue to run endlessly. The cancellation condition is missing and the execution must be stopped manually.</p>
+<p>Instead of <code>while</code>, <code>for</code> can also be used. The <code>for</code> keyword requires a variable that is checked before the loop is entered. In the following code example, this is the variable <code>i</code>. It automatically increases by <span class="math inline">\(1\)</span> after each loop pass. Do you recognise the difference to the while loop?</p>
+<div id="qpyodide-insertion-location-22"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>The <code>for</code>-loop iterates over a sequence. The keyword <code>range</code> describes the interval from <span class="math inline">\(a\)</span> to <span class="math inline">\(b\)</span>. The first number, in this case <span class="math inline">\(a\)</span>, is inside the interval, but the second number is outside the interval, in this case <span class="math inline">\(b\)</span>.</p>
+<p>A <code>for</code>-loop can also be used with an increment other than <span class="math inline">\(1\)</span>.</p>
+<div id="qpyodide-insertion-location-23"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>It is also possible to search through a list using a <code>for</code>-loop. Consider the following examples:</p>
+<div id="qpyodide-insertion-location-24"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>Try it out for yourself by using the previous lessons to write a small programme that calculates the factorial of 7. Display the numbers on the screen in between to see what is calculated and how. You can decide for yourself whether you want to use <code>while</code> or <code>for</code>.</p>
+<div id="qpyodide-insertion-location-25"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+</section>
+<section id="dictionaries-1" class="level1">
+<h1>Dictionaries</h1>
+<p>A dictionary is a collection of key-value pairs that are very useful in Python. Unlike lists, which are a sequential collection of values, a dictionary assigns a unique key to each value. A dictionary is unordered, changeable and does not allow duplicate keys. Consider the following example:</p>
+<div id="qpyodide-insertion-location-26"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>As you can see, the dictionary is created with curly brackets. Within the brackets, the pairs are separated by a colon. In this example, “name”, “age” and “subject” are the keys, and “Anna”, 21 and “computer science” are the corresponding values.</p>
+<div id="qpyodide-insertion-location-27"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>As the example above shows, the value can be accessed by entering the corresponding key, just as with lists. The value can also be changed by assigning a new one to the key.</p>
+<p>Another key-value pair can also be added in a similar way. You can use the <code>pop()</code> method or the <code>del</code> instruction to remove entries from the dictionary:</p>
+<div id="qpyodide-insertion-location-28"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p>Add an entry for “hobby” to the dictionary above and output the dictionary.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<script type="module">
+/**
+ * Factory function to create different types of cells based on options.
+ * @param {Object} cellData - JSON object containing code, id, and options.
+ * @returns {BaseCell} Instance of the appropriate cell class.
+ */
+globalThis.qpyodideCreateCell = function(cellData) {
+    switch (cellData.options.context) {
+        case 'interactive':
+            return new InteractiveCell(cellData);
+        case 'output':
+            return new OutputCell(cellData);
+        case 'setup':
+            return new SetupCell(cellData);
+        default:
+            return new InteractiveCell(cellData);
+            // throw new Error('Invalid cell type specified in options.');
+    }
+}  
+
+/**
+ * CellContainer class for managing a collection of cells.
+ * @class
+ */
+class CellContainer {
+    /**
+     * Constructor for CellContainer.
+     * Initializes an empty array to store cells.
+     * @constructor
+     */
+    constructor() {
+        this.cells = [];
+    }
+
+    /**
+     * Add a cell to the container.
+     * @param {BaseCell} cell - Instance of a cell (BaseCell or its subclasses).
+     */
+    addCell(cell) {
+        this.cells.push(cell);
+    }
+
+    /**
+     * Execute all cells in the container.
+     */
+    async executeAllCells() {
+        for (const cell of this.cells) {
+            await cell.executeCode();
+        }
+    }
+
+    /**
+     * Execute all cells in the container.
+     */
+    async autoRunExecuteAllCells() {
+        for (const cell of this.cells) {
+            await cell.autoRunExecuteCode();
+        }
+    }
+}
+  
+
+/**
+ * BaseCell class for handling code execution using Pyodide.
+ * @class
+ */
+class BaseCell {
+    /**
+     * Constructor for BaseCell.
+     * @constructor
+     * @param {Object} cellData - JSON object containing code, id, and options.
+     */
+    constructor(cellData) {
+        this.code = cellData.code;
+        this.id = cellData.id;
+        this.options = cellData.options;
+        this.insertionLocation = document.getElementById(`qpyodide-insertion-location-${this.id}`);
+        this.executionLock = false;
+    }
+
+    cellOptions() {
+        // Subclass this? 
+        console.log(this.options);
+        return this.options;
+    }
+
+    /**
+     * Execute the Python code using Pyodide.
+     * @returns {*} Result of the code execution.
+     */
+    async executeCode() {
+        // Execute code using Pyodide
+        const result = getPyodide().runPython(this.code);
+        return result;
+    }
+};
+
+/**
+ * InteractiveCell class for creating editable code editor with Monaco Editor.
+ * @class
+ * @extends BaseCell
+ */
+class InteractiveCell extends BaseCell {
+
+    /**
+     * Constructor for InteractiveCell.
+     * @constructor
+     * @param {Object} cellData - JSON object containing code, id, and options.
+     */
+    constructor(cellData) {
+        super(cellData);
+        this.editor = null;
+        this.setupElement();
+        this.setupMonacoEditor();
+    }
+
+    /**
+     * Set up the interactive cell elements
+     */
+    setupElement() {
+        
+        // Create main div element
+        var mainDiv = document.createElement('div');
+        mainDiv.id = `qpyodide-interactive-area-${this.id}`;
+        mainDiv.className = `qpyodide-interactive-area`;
+        if (this.options.classes) {
+            mainDiv.className += " " + this.options.classes
+        }
+
+        // Add a unique cell identifier that users can customize
+        if (this.options.label) {
+            mainDiv.setAttribute('data-id', this.options.label);
+        }
+
+        // Create toolbar div
+        var toolbarDiv = document.createElement('div');
+        toolbarDiv.className = 'qpyodide-editor-toolbar';
+        toolbarDiv.id = `qpyodide-editor-toolbar-${this.id}`;
+
+        // Create a div to hold the left buttons
+        var leftButtonsDiv = document.createElement('div');
+        leftButtonsDiv.className = 'qpyodide-editor-toolbar-left-buttons';
+
+         // Create a div for middle label
+         var middleToolBarDiv = document.createElement('div');
+         middleToolBarDiv.className = 'qpyodide-editor-toolbar-middle';
+
+        // Create a div to hold the right buttons
+        var rightButtonsDiv = document.createElement('div');
+        rightButtonsDiv.className = 'qpyodide-editor-toolbar-right-buttons';
+
+        // Create Run Code button
+        var runCodeButton = document.createElement('button');
+        runCodeButton.className = 'btn btn-default qpyodide-button qpyodide-button-run';
+        runCodeButton.disabled = true;
+        runCodeButton.type = 'button';
+        runCodeButton.id = `qpyodide-button-run-${this.id}`;
+        runCodeButton.textContent = '🟡 Loading Pyodide...';
+        runCodeButton.title = `Run code (Shift + Enter)`;
+
+        // Append buttons to the leftButtonsDiv
+        leftButtonsDiv.appendChild(runCodeButton);
+
+        // Create Read Only Label
+        var readOnlyLabel = document.createElement('label');
+        readOnlyLabel.className = 'qpyodide-label qpyodide-readonly-label';
+        readOnlyLabel.type = 'label';
+        readOnlyLabel.id = `qpyodide-readonly-label-${this.id}`;
+        readOnlyLabel.textContent = "ReadOnly";
+        readOnlyLabel.title = `Read Only`;
+
+        // Append label to middleToolBar
+        middleToolBarDiv.appendChild(readOnlyLabel);
+
+        // Create Reset button
+        var resetButton = document.createElement('button');
+        resetButton.className = 'btn btn-light btn-xs qpyodide-button qpyodide-button-reset';
+        resetButton.type = 'button';
+        resetButton.id = `qpyodide-button-reset-${this.id}`;
+        resetButton.title = 'Start over';
+        resetButton.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i>';
+
+        // Create Copy button
+        var copyButton = document.createElement('button');
+        copyButton.className = 'btn btn-light btn-xs qpyodide-button qpyodide-button-copy';
+        copyButton.type = 'button';
+        copyButton.id = `qpyodide-button-copy-${this.id}`;
+        copyButton.title = 'Copy code';
+        copyButton.innerHTML = '<i class="fa-regular fa-copy"></i>';
+
+        if (globalThis.feedback == true){
+            // Create Feedback button
+            var feedbackButton = document.createElement('button');
+            feedbackButton.className = 'btn  btn-default qpyodide-button qpyodide-button-feedback';
+            feedbackButton.disabled = true;
+            feedbackButton.type = 'button';
+            feedbackButton.id = `qpyodide-button-feedback-${this.id}`;
+            feedbackButton.title = 'Give feedback';
+            feedbackButton.textContent = "Feedback";
+        }
+
+        // Create AddCodeBlockButton button
+        var addCodeBlockButton = document.createElement('button');
+        addCodeBlockButton.className = 'btn  btn-default qpyodide-button qpyodide-button-codeblock';
+        addCodeBlockButton.type = 'button';
+        addCodeBlockButton.id = `qpyodide-button-codeblock-${this.id}`;
+        addCodeBlockButton.title = 'Add Codeblock';
+        if (this.options['read-only']== "false"){
+            addCodeBlockButton.textContent = "AddNewCodeBlock";
+        }else{
+            addCodeBlockButton.textContent = "AddCodeBlock";
+        }
+        
+
+        // Append buttons to the rightButtonsDiv
+        rightButtonsDiv.appendChild(resetButton);
+        rightButtonsDiv.appendChild(copyButton);
+        if (globalThis.feedback == true && this.options['read-only'] == "false") {
+            rightButtonsDiv.appendChild(feedbackButton);
+        }
+        rightButtonsDiv.appendChild(addCodeBlockButton);
+
+        // Create console area div
+        var consoleAreaDiv = document.createElement('div');
+        consoleAreaDiv.id = `qpyodide-console-area-${this.id}`;
+        consoleAreaDiv.className = 'qpyodide-console-area';
+
+        // Create editor div
+        var editorDiv = document.createElement('div');
+        editorDiv.id = `qpyodide-editor-${this.id}`;
+        editorDiv.className = 'qpyodide-editor';
+
+        // Create output code area div
+        var outputCodeAreaDiv = document.createElement('div');
+        outputCodeAreaDiv.id = `qpyodide-output-code-area-${this.id}`;
+        outputCodeAreaDiv.className = 'qpyodide-output-code-area';
+        outputCodeAreaDiv.setAttribute('aria-live', 'assertive');
+
+        // Create pre element inside output code area
+        var preElement = document.createElement('pre');
+        preElement.style.visibility = 'hidden';
+        outputCodeAreaDiv.appendChild(preElement);
+
+        if (globalThis.feedback == true){
+            // Create output feedback area div
+            var outputFeedbackAreaDiv = document.createElement('div');
+            outputFeedbackAreaDiv.id = `qpyodide-output-feedback-area-${this.id}`;
+            outputFeedbackAreaDiv.className = 'qpyodide-output-feedback-area';
+            outputFeedbackAreaDiv.setAttribute('aria-live', 'assertive');
+        }
+
+        // Create output graph area div
+        var outputGraphAreaDiv = document.createElement('div');
+        outputGraphAreaDiv.id = `qpyodide-output-graph-area-${this.id}`;
+        outputGraphAreaDiv.className = 'qpyodide-output-graph-area';
+
+        // Append buttons to the toolbar
+        toolbarDiv.appendChild(leftButtonsDiv);
+        toolbarDiv.appendChild(middleToolBarDiv);
+        toolbarDiv.appendChild(rightButtonsDiv);
+        
+
+        // Append all elements to the main div
+        mainDiv.appendChild(toolbarDiv);
+        consoleAreaDiv.appendChild(editorDiv);
+        consoleAreaDiv.appendChild(outputCodeAreaDiv);
+        if (globalThis.feedback == true && this.options['read-only'] == "false") {
+            consoleAreaDiv.appendChild(outputFeedbackAreaDiv);
+        }
+        mainDiv.appendChild(consoleAreaDiv);
+        mainDiv.appendChild(outputGraphAreaDiv);
+
+        // Insert the dynamically generated object at the document location.
+        this.insertionLocation.appendChild(mainDiv);
+    }
+    
+
+
+    setupNewElement() {
+
+        // Create main div element
+        this.id = this.id+".2";
+        var mainDiv = document.createElement('div');
+        mainDiv.id = `qpyodide-interactive-area-${this.id}`;
+        mainDiv.className = `qpyodide-interactive-area`;
+        if (this.options.classes) {
+            mainDiv.className += " " + this.options.classes
+        }
+
+        // Add a unique cell identifier that users can customize
+        if (this.options.label) {
+            mainDiv.setAttribute('data-id', this.options.label);
+        }
+
+        // Create toolbar div
+        var toolbarDiv = document.createElement('div');
+        toolbarDiv.className = 'qpyodide-editor-toolbar';
+        toolbarDiv.id = `qpyodide-editor-toolbar-${this.id}`;
+
+        // Create a div to hold the left buttons
+        var leftButtonsDiv = document.createElement('div');
+        leftButtonsDiv.className = 'qpyodide-editor-toolbar-left-buttons';
+
+         // Create a div for middle label
+         var middleToolBarDiv = document.createElement('div');
+         middleToolBarDiv.className = 'qpyodide-editor-toolbar-middle';
+
+        // Create a div to hold the right buttons
+        var rightButtonsDiv = document.createElement('div');
+        rightButtonsDiv.className = 'qpyodide-editor-toolbar-right-buttons';
+
+        // Create Run Code button
+        var runCodeButton = document.createElement('button');
+        runCodeButton.className = 'btn btn-default qpyodide-button qpyodide-button-run';
+        runCodeButton.disabled = true;
+        runCodeButton.type = 'button';
+        runCodeButton.id = `qpyodide-button-run-${this.id}`;
+        runCodeButton.textContent = '🟡 Loading Pyodide...';
+        runCodeButton.title = `Run code (Shift + Enter)`;
+
+        // Append buttons to the leftButtonsDiv
+        leftButtonsDiv.appendChild(runCodeButton);
+
+        // Create Read Only Label
+        var readOnlyLabel = document.createElement('label');
+        readOnlyLabel.className = 'qpyodide-label qpyodide-readonly-label';
+        readOnlyLabel.type = 'label';
+        readOnlyLabel.id = `qpyodide-readonly-label-${this.id}`;
+        readOnlyLabel.textContent = "ReadOnly";
+        readOnlyLabel.title = `Read Only`;
+
+        // Append label to middleToolBar
+        middleToolBarDiv.appendChild(readOnlyLabel);
+
+        // Create Reset button
+        var resetButton = document.createElement('button');
+        resetButton.className = 'btn btn-light btn-xs qpyodide-button qpyodide-button-reset';
+        resetButton.type = 'button';
+        resetButton.id = `qpyodide-button-reset-${this.id}`;
+        resetButton.title = 'Start over';
+        resetButton.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i>';
+
+        // Create Copy button
+        var copyButton = document.createElement('button');
+        copyButton.className = 'btn btn-light btn-xs qpyodide-button qpyodide-button-copy';
+        copyButton.type = 'button';
+        copyButton.id = `qpyodide-button-copy-${this.id}`;
+        copyButton.title = 'Copy code';
+        copyButton.innerHTML = '<i class="fa-regular fa-copy"></i>';
+
+        if (globalThis.feedback == true){
+            // Create Feedback button
+            var feedbackButton = document.createElement('button');
+            feedbackButton.className = 'btn  btn-default qpyodide-button qpyodide-button-feedback';
+            feedbackButton.disabled = true;
+            feedbackButton.type = 'button';
+            feedbackButton.id = `qpyodide-button-feedback-${this.id}`;
+            feedbackButton.title = 'Give feedback';
+            feedbackButton.textContent = "Feedback";
+        }
+
+        // Append buttons to the rightButtonsDiv
+        rightButtonsDiv.appendChild(resetButton);
+        rightButtonsDiv.appendChild(copyButton);
+        if (globalThis.feedback == true){
+            rightButtonsDiv.appendChild(feedbackButton);
+        }
+
+        // Create console area div
+        var consoleAreaDiv = document.createElement('div');
+        consoleAreaDiv.id = `qpyodide-console-area-${this.id}`;
+        consoleAreaDiv.className = 'qpyodide-console-area';
+
+        // Create editor div
+        var editorDiv = document.createElement('div');
+        editorDiv.id = `qpyodide-editor-${this.id}`;
+        editorDiv.className = 'qpyodide-editor';
+
+        // Create output code area div
+        var outputCodeAreaDiv2 = document.createElement('div');
+        outputCodeAreaDiv2.id = `qpyodide-output-code-area-${this.id}`;
+        outputCodeAreaDiv2.className = 'qpyodide-output-code-area';
+        outputCodeAreaDiv2.setAttribute('aria-live', 'assertive');
+
+        // Create pre element inside output code area
+        var preElement = document.createElement('pre');
+        preElement.style.visibility = 'hidden';
+        outputCodeAreaDiv2.appendChild(preElement);
+
+        if (globalThis.feedback == true){
+            // Create output feedback area div
+            var outputFeedbackAreaDiv2 = document.createElement('div');
+            outputFeedbackAreaDiv2.id = `qpyodide-output-feedback-area-${this.id}`;
+            outputFeedbackAreaDiv2.className = 'qpyodide-output-feedback-area';
+            outputFeedbackAreaDiv2.setAttribute('aria-live', 'assertive');
+        }
+
+        // Create output graph area div
+        var outputGraphAreaDiv2 = document.createElement('div');
+        outputGraphAreaDiv2.id = `qpyodide-output-graph-area-${this.id}`;
+        outputGraphAreaDiv2.className = 'qpyodide-output-graph-area';
+
+        // Append buttons to the toolbar
+        toolbarDiv.appendChild(leftButtonsDiv);
+        toolbarDiv.appendChild(middleToolBarDiv);
+        toolbarDiv.appendChild(rightButtonsDiv);
+        
+
+        // Append all elements to the main div
+        mainDiv.appendChild(toolbarDiv);
+        consoleAreaDiv.appendChild(editorDiv);
+        consoleAreaDiv.appendChild(outputCodeAreaDiv2);
+        if (globalThis.feedback == true){
+            consoleAreaDiv.appendChild(outputFeedbackAreaDiv2);
+        }
+        mainDiv.appendChild(consoleAreaDiv);
+        mainDiv.appendChild(outputGraphAreaDiv2);
+
+        // Insert the dynamically generated object at the document location.
+        this.insertionLocation.appendChild(mainDiv);
+
+        // Unlock interactive buttons
+        qpyodideSetInteractiveButtonState(
+        `<i class="fa-solid fa-play qpyodide-icon-run-code"></i> <span>Run Code</span>`, 
+        true
+        ); 
+    }; 
+
+      
+
+    /**
+     * Set up Monaco Editor for code editing.
+     */
+    setupMonacoEditor() {
+        // Retrieve the previously created document elements
+        this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
+        this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
+        this.feedbackButton = document.getElementById(`qpyodide-button-feedback-${this.id}`);
+        this.addCodeBlockButton = document.getElementById(`qpyodide-button-codeblock-${this.id}`);
+        this.readOnlyLabel = document.getElementById(`qpyodide-readonly-label-${this.id}`);
+        this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
+        this.outputCodeDiv = document.getElementById(`qpyodide-output-code-area-${this.id}`);
+        this.outputFeedbackDiv = document.getElementById(`qpyodide-output-feedback-area-${this.id}`);
+        this.outputGraphDiv = document.getElementById(`qpyodide-output-graph-area-${this.id}`);
+        
+        // Store reference to the object
+        var thiz = this;
+
+        if (thiz.options['read-only'] == "true") {
+            thiz.editorDiv.parentElement.previousElementSibling.style.backgroundColor = "#cecece";
+            thiz.readOnlyLabel.textContent = "Read-Only";
+        } else {
+            thiz.editorDiv.parentElement.previousElementSibling.style.backgroundColor = "#bdecb6";
+            thiz.readOnlyLabel.textContent = "Editable";
+        }
+
+        // Load the Monaco Editor and create an instance
+        require(['vs/editor/editor.main'], function () {
+            thiz.editor = monaco.editor.create(
+                thiz.editorDiv, {
+                    value: thiz.code,
+                    language: 'python',
+                    theme: 'vs-light',
+                    automaticLayout: true,           // Works wonderfully with RevealJS
+                    scrollBeyondLastLine: false,
+                    minimap: {
+                        enabled: false
+                    },
+                    fontSize: '17.5pt',              // Bootstrap is 1 rem
+                    renderLineHighlight: "none",     // Disable current line highlighting
+                    hideCursorInOverviewRuler: true,  // Remove cursor indictor in right hand side scroll bar
+                    readOnly: thiz.options['read-only'] ?? false
+                }
+            );
+        
+            // Store the official counter ID to be used in keyboard shortcuts
+            thiz.editor.__qpyodideCounter = thiz.id;
+        
+            // Store the official div container ID
+            thiz.editor.__qpyodideEditorId = `qpyodide-editor-${thiz.id}`;
+        
+            // Store the initial code value and options
+            thiz.editor.__qpyodideinitialCode = thiz.code;
+            thiz.editor.__qpyodideOptions = thiz.options;
+        
+            // Set at the model level the preferred end of line (EOL) character to LF.
+            // This prevent `\r\n` from being given to the Pyodide engine if the user is on Windows.
+            // See details in: https://github.com/coatless/quarto-Pyodide/issues/94
+            // Associated error text: 
+            // Error: <text>:1:7 unexpected input
+        
+            // Retrieve the underlying model
+            const model = thiz.editor.getModel();
+            // Set EOL for the model
+            model.setEOL(monaco.editor.EndOfLineSequence.LF);
+        
+            // Dynamically modify the height of the editor window if new lines are added.
+            let ignoreEvent = false;
+            const updateHeight = () => {
+            const contentHeight = thiz.editor.getContentHeight();
+            // We're avoiding a width change
+            //editorDiv.style.width = `${width}px`;
+            thiz.editorDiv.style.height = `${contentHeight}px`;
+                try {
+                    ignoreEvent = true;
+            
+                    // The key to resizing is this call
+                    thiz.editor.layout();
+                } finally {
+                    ignoreEvent = false;
+                }
+            };
+        
+            // Helper function to check if selected text is empty
+            function isEmptyCodeText(selectedCodeText) {
+                return (selectedCodeText === null || selectedCodeText === undefined || selectedCodeText === "");
+            }
+        
+            // Registry of keyboard shortcuts that should be re-added to each editor window
+            // when focus changes.
+            const addPyodideKeyboardShortCutCommands = () => {
+            // Add a keydown event listener for Shift+Enter to run all code in cell
+            thiz.editor.addCommand(monaco.KeyMod.Shift | monaco.KeyCode.Enter, () => {
+                // Retrieve all text inside the editor
+                thiz.runCode(thiz.editor.getValue());
+                thiz.outputCodeDiv.classList.add('has-content');
+            });
+        
+            // Add a keydown event listener for CMD/Ctrl+Enter to run selected code
+            thiz.editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
+                    // Get the selected text from the editor
+                    const selectedText = thiz.editor.getModel().getValueInRange(thiz.editor.getSelection());
+                    // Check if no code is selected
+                    if (isEmptyCodeText(selectedText)) {
+                        // Obtain the current cursor position
+                        let currentPosition = thiz.editor.getPosition();
+                        // Retrieve the current line content
+                        let currentLine = thiz.editor.getModel().getLineContent(currentPosition.lineNumber);
+                
+                        // Propose a new position to move the cursor to
+                        let newPosition = new monaco.Position(currentPosition.lineNumber + 1, 1);
+                
+                        // Check if the new position is beyond the last line of the editor
+                        if (newPosition.lineNumber > thiz.editor.getModel().getLineCount()) {
+                            // Add a new line at the end of the editor
+                            thiz.editor.executeEdits("addNewLine", [{
+                            range: new monaco.Range(newPosition.lineNumber, 1, newPosition.lineNumber, 1),
+                            text: "\n", 
+                            forceMoveMarkers: true,
+                            }]);
+                        }
+                        
+                        // Run the entire line of code.
+                        thiz.runCode(currentLine);
+                
+                        // Move cursor to new position
+                        thiz.editor.setPosition(newPosition);
+                    } else {
+                        // Code to run when Ctrl+Enter is pressed with selected code
+                        thiz.runCode(selectedText);
+                    }
+                    thiz.outputCodeDiv.classList.add('has-content');
+                });
+            }
+        
+            // Register an on focus event handler for when a code cell is selected to update
+            // what keyboard shortcut commands should work.
+            // This is a workaround to fix a regression that happened with multiple
+            // editor windows since Monaco 0.32.0 
+            // https://github.com/microsoft/monaco-editor/issues/2947
+            thiz.editor.onDidFocusEditorText(addPyodideKeyboardShortCutCommands);
+        
+            // Register an on change event for when new code is added to the editor window
+            thiz.editor.onDidContentSizeChange(updateHeight);
+        
+            // Manually re-update height to account for the content we inserted into the call
+            updateHeight();
+                
+        });
+
+        
+        // Add a click event listener to the run button
+        thiz.runButton.onclick = function () {
+            thiz.runCode(
+                thiz.editor.getValue()
+            );
+            thiz.outputCodeDiv.classList.add('has-content');
+        };
+        
+        // Add a click event listener to the copy button
+        thiz.copyButton.onclick = function () {
+            // Retrieve current code data
+            const data = thiz.editor.getValue();
+            
+            // Write code data onto the clipboard.
+            navigator.clipboard.writeText(data || "");
+        };
+        
+        // Add a click event listener to the reset button
+        thiz.resetButton.onclick = function () {
+            thiz.editor.setValue(thiz.editor.__qpyodideinitialCode);
+            if(thiz.outputFeedbackDiv.classList.contains('has-content')){
+                thiz.outputFeedbackDiv.innerHTML = "";
+            }
+            if(thiz.outputCodeDiv.classList.contains('has-content')){
+                thiz.outputCodeDiv.innerHTML = "";
+            }
+        };
+
+        if (thiz.options['read-only'] == "false") {
+            
+            document.addEventListener('DOMContentLoaded', function () {
+                if(globalThis.backend == "groq"){
+                    // Check if an API key is stored in sessionStorage
+                    const storedApiKey = sessionStorage.getItem('groqApiKey');
+                    if (storedApiKey) {
+                        document.getElementById('apiKeyInput').value = storedApiKey;
+                    }
+                }
+
+            // Add a click event listener to the feedback button
+            thiz.feedbackButton.onclick = async function () {
+                const system_prompt = "You are an AI Assistant, specialized in coding issues. You give concise answers, without asking further questions.";
+                const prompt1 = "Review the following Python code for errors and provide feedback. The code output, including any syntax errors, will be provided for detailed analysis. This is the source code of the user:\n"; 
+                const prompt2 = "Your feedback should highlight both the strengths of the code and any potential errors, providing explanations where necessary. While you may offer tips for improvement, avoid providing exact code solutions. Focus on guiding the user towards better practices and understanding. Structure the feedback like this: Syntax errors: \n Strengths of the code: \n Potential improvements:\n ";    
+                // Retrieve current code data  
+                const data = thiz.editor.getValue();
+                
+
+                let runtime_message;
+                try {
+                    // Check if we have an execution lock
+                    if (thiz.executeLock) return; 
+                    
+                    thiz.disableInteractiveCells();
+
+                    // Force wait procedure
+                    await mainPyodide;
+
+                    // Clear the output stock
+                    qpyodideResetOutputArray();
+
+                    // Obtain results from the base class
+                    try {
+                        // Always check to see if the user adds new packages
+                        await mainPyodide.loadPackagesFromImports(data);
+
+                        // Process result
+                        const output = await mainPyodide.runPythonAsync(data);
+
+                        // Add output
+                        qpyodideAddToOutputArray(output, "stdout");
+                    } catch (err) {
+                        // Add error message
+                        qpyodideAddToOutputArray(err, "stderr");
+                        // TODO: There has to be a way to remove the Pyodide portion of the errors... 
+                    }
+
+                runtime_message = qpyodideRetrieveOutput(); 
+                // Re-enable execution
+                thiz.enableInteractiveCells();
+                } catch (error) {
+                    runtime_message = `Error: ${error.message}`;
+                }
+                const runtime_prompt = "\nHere is the output of the python interpreter:\n";
+
+            
+                // Prepare the request data
+                const requestData = {
+                    messages:  
+                    [{role: "system", content: system_prompt},
+                    {role: "user", content: runtime_prompt + runtime_message + prompt1 + data + prompt2 }],
+                    model: "mixtral-8x7b-32768"
+                };
+
+                if(globalThis.backend == "groq"){
+                    const url = "https://api.groq.com/openai/v1/chat/completions";
+                    const groqApiKey = document.getElementById('apiKeyInput').value;
+                    if (!groqApiKey) {
+                        alert('Please enter your GROQ API Key.');
+                        return;
+                    }
+                    // Send the request to the GROQ API
+                    fetch(url, {
+                        method: "POST",
+                        headers: {
+                            "Authorization": `Bearer ${groqApiKey}`,
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(requestData)
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Clear the existing feedback in the outputFeedbackDiv
+                        thiz.outputFeedbackDiv.innerHTML = "";
+                        // Get the feedback from the API response
+                        const feedback = data.choices[0].message.content;
+
+                        // Function to replace \n with <br>
+                        function replaceNewlinesWithBr(text) {
+                            return text.replace(/\n/g, '<br>');
+                        }
+
+                        // Create the inner div element for the feedback header 
+                        const feedbackHeaderDiv = document.createElement("div");
+                        feedbackHeaderDiv.setAttribute("id", "feedback-label");
+                        feedbackHeaderDiv.innerHTML = "AI-Feedback:";
+                        thiz.outputFeedbackDiv.appendChild(feedbackHeaderDiv);
+                        thiz.outputFeedbackDiv.firstChild.style.textDecoration = "underline";
+                        thiz.outputFeedbackDiv.firstChild.style.marginBottom = "20px";
+                        thiz.outputFeedbackDiv.firstChild.style.fontSize = "large";
+
+                        // Create a new element to display the feedback
+                        const feedbackElement = document.createElement('div');
+                        feedbackElement.innerHTML = replaceNewlinesWithBr(feedback);
+
+                        // Append the feedback element below the code field
+                        thiz.outputFeedbackDiv.appendChild(feedbackElement);
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Fehler beim Anfordern der API: ' + error);
+                    });
+                }
+
+                if(globalThis.backend == "flask"){
+                    // URL of the Flask server
+                    const url = "http://127.0.0.1:5000/api/feedback"; 
+
+                    // Send the request to the GROQ API
+                    fetch(url, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(requestData)
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Clear the existing feedback in the outputFeedbackDiv
+                        thiz.outputFeedbackDiv.innerHTML = "";
+                        // Get the feedback from the API response
+                        const feedback = data.choices[0].message.content;
+
+                        // Function to replace \n with <br>
+                        function replaceNewlinesWithBr(text) {
+                            return text.replace(/\n/g, '<br>');
+                        }
+
+                        // Create the inner div element for the feedback header 
+                        const feedbackHeaderDiv = document.createElement("div");
+                        feedbackHeaderDiv.setAttribute("id", "feedback-label");
+                        feedbackHeaderDiv.innerHTML = "AI-Feedback:";
+                        thiz.outputFeedbackDiv.appendChild(feedbackHeaderDiv);
+                        thiz.outputFeedbackDiv.firstChild.style.textDecoration = "underline";
+                        thiz.outputFeedbackDiv.firstChild.style.marginBottom = "20px";
+                        thiz.outputFeedbackDiv.firstChild.style.fontSize = "large";
+
+                        // Create a new element to display the feedback
+                        const feedbackElement = document.createElement('div');
+                        feedbackElement.innerHTML = replaceNewlinesWithBr(feedback);
+
+                        // Append the feedback element below the code field
+                        thiz.outputFeedbackDiv.appendChild(feedbackElement);
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Fehler beim Anfordern der API: ' + error);
+                    });
+                }
+
+                thiz.outputFeedbackDiv.classList.add('has-content');
+                };
+            })};
+
+            // Füge einen Event Listener hinzu, um die Funktion aufzurufen, wenn der Button geklickt wird
+            thiz.addCodeBlockButton.onclick = function () {
+                thiz.setupNewElement();
+                thiz.setupNewMonacoEditor();
+                thiz.addCodeBlockButton.disabled = true;
+            };  
+        }
+    
+
+    setupNewMonacoEditor() {
+        // Retrieve the previously created document elements
+        this.runButton = document.getElementById(`qpyodide-button-run-${this.id}`);
+        this.resetButton = document.getElementById(`qpyodide-button-reset-${this.id}`);
+        this.copyButton = document.getElementById(`qpyodide-button-copy-${this.id}`);
+        this.feedbackButton = document.getElementById(`qpyodide-button-feedback-${this.id}`);
+        this.readOnlyLabel = document.getElementById(`qpyodide-readonly-label-${this.id}`);
+        this.editorDiv = document.getElementById(`qpyodide-editor-${this.id}`);
+        this.outputCodeDiv2 = document.getElementById(`qpyodide-output-code-area-${this.id}`);
+        this.outputFeedbackDiv2 = document.getElementById(`qpyodide-output-feedback-area-${this.id}`);
+        this.outputGraphDiv2 = document.getElementById(`qpyodide-output-graph-area-${this.id}`);
+        
+        // Store reference to the object
+        var thiz = this;
+
+        thiz.editorDiv.parentElement.previousElementSibling.style.backgroundColor = "#bdecb6";
+        thiz.readOnlyLabel.textContent = "Editable";
+
+        // Load the Monaco Editor and create an instance
+        require(['vs/editor/editor.main'], function () {
+            thiz.newEditor = monaco.editor.create(
+                thiz.editorDiv, {
+                    value: "",
+                    language: 'python',
+                    theme: 'vs-light',
+                    automaticLayout: true,           // Works wonderfully with RevealJS
+                    scrollBeyondLastLine: false,
+                    minimap: {
+                        enabled: false
+                    },
+                    fontSize: '17.5pt',              // Bootstrap is 1 rem
+                    renderLineHighlight: "none",     // Disable current line highlighting
+                    hideCursorInOverviewRuler: true,  // Remove cursor indictor in right hand side scroll bar
+                    readOnly: false
+                }
+            );
+        
+            // Store the official counter ID to be used in keyboard shortcuts
+            thiz.newEditor.__qpyodideCounter = thiz.id;
+        
+            // Store the official div container ID
+            thiz.newEditor.__qpyodideEditorId = `qpyodide-editor-${thiz.id}`;
+        
+            // Store the initial code value and options
+            thiz.newEditor.__qpyodideinitialCode = "";
+            thiz.newEditor.__qpyodideOptions = thiz.options;
+        
+            // Set at the model level the preferred end of line (EOL) character to LF.
+            // This prevent `\r\n` from being given to the Pyodide engine if the user is on Windows.
+            // See details in: https://github.com/coatless/quarto-Pyodide/issues/94
+            // Associated error text: 
+            // Error: <text>:1:7 unexpected input
+        
+            // Retrieve the underlying model
+            const model = thiz.newEditor.getModel();
+            // Set EOL for the model
+            model.setEOL(monaco.editor.EndOfLineSequence.LF);
+        
+            // Dynamically modify the height of the editor window if new lines are added.
+            let ignoreEvent = false;
+            const updateHeight = () => {
+            const contentHeight = thiz.newEditor.getContentHeight();
+            // We're avoiding a width change
+            //editorDiv.style.width = `${width}px`;
+            thiz.editorDiv.style.height = `${contentHeight}px`;
+                try {
+                    ignoreEvent = true;
+            
+                    // The key to resizing is this call
+                    thiz.newEditor.layout();
+                } finally {
+                    ignoreEvent = false;
+                }
+            };
+        
+            // Helper function to check if selected text is empty
+            function isEmptyCodeText(selectedCodeText) {
+                return (selectedCodeText === null || selectedCodeText === undefined || selectedCodeText === "");
+            }
+        
+            // Registry of keyboard shortcuts that should be re-added to each editor window
+            // when focus changes.
+            const addPyodideKeyboardShortCutCommands = () => {
+            // Add a keydown event listener for Shift+Enter to run all code in cell
+            thiz.newEditor.addCommand(monaco.KeyMod.Shift | monaco.KeyCode.Enter, () => {
+                // Retrieve all text inside the editor
+                thiz.runCodeNE(thiz.newEditor.getValue());
+                thiz.outputCodeDiv2.classList.add('has-content');
+            });
+        
+            // Add a keydown event listener for CMD/Ctrl+Enter to run selected code
+            thiz.newEditor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
+                    // Get the selected text from the editor
+                    const selectedText = thiz.newEditor.getModel().getValueInRange(thiz.newEditor.getSelection());
+                    // Check if no code is selected
+                    if (isEmptyCodeText(selectedText)) {
+                        // Obtain the current cursor position
+                        let currentPosition = thiz.newEditor.getPosition();
+                        // Retrieve the current line content
+                        let currentLine = thiz.newEditor.getModel().getLineContent(currentPosition.lineNumber);
+                
+                        // Propose a new position to move the cursor to
+                        let newPosition = new monaco.Position(currentPosition.lineNumber + 1, 1);
+                
+                        // Check if the new position is beyond the last line of the editor
+                        if (newPosition.lineNumber > thiz.newEditor.getModel().getLineCount()) {
+                            // Add a new line at the end of the editor
+                            thiz.newEditor.executeEdits("addNewLine", [{
+                            range: new monaco.Range(newPosition.lineNumber, 1, newPosition.lineNumber, 1),
+                            text: "\n", 
+                            forceMoveMarkers: true,
+                            }]);
+                        }
+                        
+                        // Run the entire line of code.
+                        thiz.runCodeNE(currentLine);
+                
+                        // Move cursor to new position
+                        thiz.newEditor.setPosition(newPosition);
+                    } else {
+                        // Code to run when Ctrl+Enter is pressed with selected code
+                        thiz.runCodeNE(selectedText);
+                    }
+                    thiz.outputCodeDiv2.classList.add('has-content');
+                });
+            }
+        
+            // Register an on focus event handler for when a code cell is selected to update
+            // what keyboard shortcut commands should work.
+            // This is a workaround to fix a regression that happened with multiple
+            // editor windows since Monaco 0.32.0 
+            // https://github.com/microsoft/monaco-editor/issues/2947
+            thiz.newEditor.onDidFocusEditorText(addPyodideKeyboardShortCutCommands);
+        
+            // Register an on change event for when new code is added to the editor window
+            thiz.newEditor.onDidContentSizeChange(updateHeight);
+        
+            // Manually re-update height to account for the content we inserted into the call
+            updateHeight();
+                
+        });
+
+        
+        // Add a click event listener to the run button
+        thiz.runButton.onclick = function () {
+            thiz.runCodeNE(
+                thiz.newEditor.getValue()
+            );
+            thiz.outputCodeDiv2.classList.add('has-content');
+        };
+        
+        // Add a click event listener to the copy button
+        thiz.copyButton.onclick = function () {
+            // Retrieve current code data
+            const data = thiz.newEditor.getValue();
+            
+            // Write code data onto the clipboard.
+            navigator.clipboard.writeText(data || "");
+        };
+        
+        // Add a click event listener to the reset button
+        thiz.resetButton.onclick = function () {
+            thiz.newEditor.setValue(thiz.newEditor.__qpyodideinitialCode);
+            if(thiz.outputFeedbackDiv2.classList.contains('has-content')){
+                thiz.outputFeedbackDiv2.innerHTML = "";
+            }
+            if(thiz.outputCodeDiv2.classList.contains('has-content')){
+                thiz.outputCodeDiv2.innerHTML = "";
+            }
+        };
+
+        
+
+        // Add a click event listener to the feedback button
+        thiz.feedbackButton.onclick = async function () {
+            const system_prompt = "You are an AI Assistant, specialized in coding issues. You give concise answers, without asking further questions.";
+            const prompt1 = "Review the following Python code for errors and provide feedback. The code output, including any syntax errors, will be provided for detailed analysis. This is the source code of the user:\n"; 
+            const prompt2 = "Your feedback should highlight both the strengths of the code and any potential errors, providing explanations where necessary. While you may offer tips for improvement, avoid providing exact code solutions. Focus on guiding the user towards better practices and understanding. Structure the feedback like this: Syntax errors: \n Strengths of the code: \n Potential improvements:\n ";    
+            // Retrieve current code data 
+            const data = thiz.newEditor.getValue();
+
+
+            let runtime_message;
+                try {
+                    // Check if we have an execution lock
+                    if (thiz.executeLock) return; 
+                    
+                    thiz.disableInteractiveCells();
+
+                    // Force wait procedure
+                    await mainPyodide;
+
+                    // Clear the output stock
+                    qpyodideResetOutputArray();
+
+                    // Obtain results from the base class
+                    try {
+                        // Always check to see if the user adds new packages
+                        await mainPyodide.loadPackagesFromImports(data);
+
+                        // Process result
+                        const output = await mainPyodide.runPythonAsync(data);
+
+                        // Add output
+                        qpyodideAddToOutputArray(output, "stdout");
+                    } catch (err) {
+                        // Add error message
+                        qpyodideAddToOutputArray(err, "stderr");
+                        // TODO: There has to be a way to remove the Pyodide portion of the errors... 
+                    }
+
+                runtime_message = qpyodideRetrieveOutput(); 
+                // Re-enable execution
+                thiz.enableInteractiveCells();
+                } catch (error) {
+                    runtime_message = `Error: ${error.message}`;
+                }
+
+            const runtime_prompt = "\nHere is the output of the python interpreter:\n";
+
+            // Prepare the request data
+            const requestData = {
+                messages:  
+                [{role: "system", content: system_prompt},
+                {role: "user", content: runtime_prompt + runtime_message + prompt1 + data + prompt2 }],
+                model: "mixtral-8x7b-32768"
+            };
+
+
+            if(globalThis.backend == "groq"){
+                const url = "https://api.groq.com/openai/v1/chat/completions";
+                const groqApiKey = document.getElementById('apiKeyInput').value; // Get the API key from the input field
+
+                if (!groqApiKey) {
+                    alert('Please enter your GROQ API Key.');
+                    return;
+                }
+
+                // Send the request to the GROQ API
+                fetch(url, {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${groqApiKey}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(requestData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Clear the existing feedback in the outputFeedbackDiv
+                    thiz.outputFeedbackDiv2.innerHTML = "";
+                    // Get the feedback from the API response
+                    const feedback = data.choices[0].message.content;
+
+                    // Function to replace \n with <br>
+                    function replaceNewlinesWithBr(text) {
+                        return text.replace(/\n/g, '<br>');
+                    }
+
+                    // Create the inner div element for the feedback header 
+                    const feedbackHeaderDiv = document.createElement("div");
+                    feedbackHeaderDiv.setAttribute("id", "feedback-label");
+                    feedbackHeaderDiv.innerHTML = "AI-Feedback:";
+                    thiz.outputFeedbackDiv2.appendChild(feedbackHeaderDiv);
+                    thiz.outputFeedbackDiv2.firstChild.style.textDecoration = "underline";
+                    thiz.outputFeedbackDiv2.firstChild.style.marginBottom = "20px";
+                    thiz.outputFeedbackDiv2.firstChild.style.fontSize = "large";
+
+                    // Create a new element to display the feedback
+                    const feedbackElement = document.createElement('div');
+                    feedbackElement.innerHTML = replaceNewlinesWithBr(feedback);
+
+                    // Append the feedback element below the code field
+                    thiz.outputFeedbackDiv2.appendChild(feedbackElement);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Fehler beim Anfordern der API: ' + error);
+                });
+            }
+            if(globalThis.backend == "flask"){
+                // URL of the Flask server
+                const url = "http://127.0.0.1:5000/api/feedback"; 
+
+                // Send the request to the flask server
+                fetch(url, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(requestData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Clear the existing feedback in the outputFeedbackDiv
+                    thiz.outputFeedbackDiv2.innerHTML = "";
+                    // Get the feedback from the API response
+                    const feedback = data.choices[0].message.content;
+
+                    // Function to replace \n with <br>
+                    function replaceNewlinesWithBr(text) {
+                        return text.replace(/\n/g, '<br>');
+                    }
+
+                    // Create the inner div element for the feedback header 
+                    const feedbackHeaderDiv = document.createElement("div");
+                    feedbackHeaderDiv.setAttribute("id", "feedback-label");
+                    feedbackHeaderDiv.innerText = "AI-Feedback:";
+                    thiz.outputFeedbackDiv2.appendChild(feedbackHeaderDiv);
+                    thiz.outputFeedbackDiv2.firstChild.style.textDecoration = "underline";
+                    thiz.outputFeedbackDiv2.firstChild.style.marginBottom = "20px";
+                    thiz.outputFeedbackDiv2.firstChild.style.fontSize = "large";
+
+                    // Create a new element to display the feedback
+                    const feedbackElement = document.createElement('div');
+                    feedbackElement.innerHTML = replaceNewlinesWithBr(feedback);
+
+                    // Append the feedback element below the code field
+                    thiz.outputFeedbackDiv2.appendChild(feedbackElement);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Fehler beim Anfordern der API: ' + error);
+                });
+            }
+            thiz.outputFeedbackDiv2.classList.add('has-content');
+        };
+    }; 
+
+    disableInteractiveCells() {
+        // Enable locking of execution for the cell
+        this.executionLock = true;
+
+        // Disallowing execution of other code cells
+        document.querySelectorAll(".qpyodide-button-run").forEach((btn) => {
+            btn.disabled = true;
+        });
+    }
+
+    enableInteractiveCells() {
+        // Remove locking of execution for the cell
+        this.executionLock = false;
+
+        // All execution of other code cells
+        document.querySelectorAll(".qpyodide-button-run").forEach((btn) => {
+            btn.disabled = false;
+        });
+    }
+
+    /**
+     * Execute the Python code inside the editor.
+     */
+    async runCode(code) {
+        
+        // Check if we have an execution lock
+        if (this.executeLock) return; 
+        
+        this.disableInteractiveCells();
+
+        // Force wait procedure
+        await mainPyodide;
+
+        // Clear the output stock
+        qpyodideResetOutputArray();
+
+        // Generate a new canvas element, avoid attaching until the end
+        let graphFigure = document.createElement("figure");
+        document.pyodideMplTarget = graphFigure;
+
+        console.log("Running code!");
+        // Obtain results from the base class
+        try {
+            // Always check to see if the user adds new packages
+            await mainPyodide.loadPackagesFromImports(code);
+
+            // Process result
+            const output = await mainPyodide.runPythonAsync(code);
+
+            // Add output
+            qpyodideAddToOutputArray(output, "stdout");
+        } catch (err) {
+            // Add error message
+            qpyodideAddToOutputArray(err, "stderr");
+            // TODO: There has to be a way to remove the Pyodide portion of the errors... 
+        }
+
+        const result = qpyodideRetrieveOutput();
+
+        // Nullify the output area of content
+        this.outputCodeDiv.innerHTML = "";
+        this.outputGraphDiv.innerHTML = "";        
+
+        // Design an output object for messages
+        const pre = document.createElement("pre");
+        if (/\S/.test(result)) {
+            // Display results as HTML elements to retain output styling
+            const div = document.createElement("div");
+            div.innerHTML = result;
+            pre.appendChild(div);
+        } else {
+            // If nothing is present, hide the element.
+            pre.style.visibility = "hidden";
+        }
+
+        // Add output under interactive div
+        this.outputCodeDiv.appendChild(pre);
+
+        // Place the graphics onto the page
+        if (graphFigure) {
+
+            if (this.options['fig-cap']) {
+                // Create figcaption element
+                const figcaptionElement = document.createElement('figcaption');
+                figcaptionElement.innerText = this.options['fig-cap'];
+                // Append figcaption to figure
+                graphFigure.appendChild(figcaptionElement);    
+            }
+
+            this.outputGraphDiv.appendChild(graphFigure);
+        }
+
+        // Re-enable execution
+        this.enableInteractiveCells();
+    }
+
+    /**
+     * Execute the Python code inside the editor.
+     */
+    async runCodeNE(code) {
+        
+        // Check if we have an execution lock
+        if (this.executeLock) return; 
+        
+        this.disableInteractiveCells();
+
+        // Force wait procedure
+        await mainPyodide;
+
+        // Clear the output stock
+        qpyodideResetOutputArray();
+
+        // Generate a new canvas element, avoid attaching until the end
+        let graphFigure = document.createElement("figure");
+        document.pyodideMplTarget = graphFigure;
+
+        console.log("Running code!");
+        // Obtain results from the base class
+        try {
+            // Always check to see if the user adds new packages
+            await mainPyodide.loadPackagesFromImports(code);
+
+            // Process result
+            const output = await mainPyodide.runPythonAsync(code);
+
+            // Add output
+            qpyodideAddToOutputArray(output, "stdout");
+        } catch (err) {
+            // Add error message
+            qpyodideAddToOutputArray(err, "stderr");
+            // TODO: There has to be a way to remove the Pyodide portion of the errors... 
+        }
+
+        const result = qpyodideRetrieveOutput();
+
+        // Nullify the output area of content
+        this.outputCodeDiv2.innerHTML = "";
+        this.outputGraphDiv2.innerHTML = "";        
+
+        // Design an output object for messages
+        const pre = document.createElement("pre");
+        if (/\S/.test(result)) {
+            // Display results as HTML elements to retain output styling
+            const div = document.createElement("div");
+            div.innerHTML = result;
+            pre.appendChild(div);
+        } else {
+            // If nothing is present, hide the element.
+            pre.style.visibility = "hidden";
+        }
+
+        // Add output under interactive div
+        this.outputCodeDiv2.appendChild(pre);
+
+        // Place the graphics onto the page
+        if (graphFigure) {
+
+            if (this.options['fig-cap']) {
+                // Create figcaption element
+                const figcaptionElement = document.createElement('figcaption');
+                figcaptionElement.innerText = this.options['fig-cap'];
+                // Append figcaption to figure
+                graphFigure.appendChild(figcaptionElement);    
+            }
+
+            this.outputGraphDiv2.appendChild(graphFigure);
+        }
+
+        // Re-enable execution
+        this.enableInteractiveCells();
+    }
+
+    
+};
+
+/**
+ * OutputCell class for customizing and displaying output.
+ * @class
+ * @extends BaseCell
+ */
+class OutputCell extends BaseCell {
+    /**
+     * Constructor for OutputCell.
+     * @constructor
+     * @param {Object} cellData - JSON object containing code, id, and options.
+     */
+    constructor(cellData) {
+      super(cellData);
+    }
+  
+    /**
+     * Display customized output on the page.
+     * @param {*} output - Result to be displayed.
+     */
+    displayOutput(output) {
+        const results = this.executeCode();
+        return results;
+    }
+  }
+
+/**
+ * SetupCell class for suppressed output.
+ * @class
+ * @extends BaseCell
+ */
+class SetupCell extends BaseCell {
+    /**
+     * Constructor for SetupCell.
+     * @constructor
+     * @param {Object} cellData - JSON object containing code, id, and options.
+     */
+    constructor(cellData) {
+        super(cellData);
+    }
+
+    /**
+     * Execute the Python code without displaying the results.
+     */
+    runSetupCode() {
+        // Execute code without displaying output
+        this.executeCode();
+    }
+};
+</script>
+<script type="module">
+// Handle cell initialization initialization
+qpyodideCellDetails.map(
+    (entry) => {
+      // Handle the creation of the element
+      qpyodideCreateCell(entry);
+    }
+  );
+</script>
+
+
+
+
+</body></html>
