@@ -1,0 +1,19 @@
+
+---
+format: html
+filters:
+  - pyodide
+---
+
+
+# Minimal Example
+
+```{pyodide-python}
+#| read-only: true
+print("Hello world!")
+
+```
+
+```{pyodide-python}
+
+```

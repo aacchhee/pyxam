@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>tutorial – Python Tutorial</title>
+<title>Python Tutorial</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -26,10 +26,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -40,18 +36,6 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -102,7 +86,8 @@ ul.task-list li input[type="checkbox"] {
 }
 
 .monaco-editor pre {
-  background-color: unset !important;
+  background-color: white;
+  /* unset !important; */
 }
 
 .qpyodide-editor-toolbar {
@@ -254,6 +239,13 @@ ul.task-list li input[type="checkbox"] {
   max-height: 400px;
   overflow: scroll;
 }
+
+.qpyodide-output-graph-area.has-content {
+  display: block; 
+  visibility: visible;
+  border: 2px solid black;
+  padding: 10px;
+}
 </style>
 <script type="module">
 // Document level settings ----
@@ -278,7 +270,7 @@ globalThis.qpyodideCustomizedPyodideOptions = {
 }
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"print(4+5)\nprint(8-9)\nprint(4/3)\nprint(3*4)","id":1},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"print(4+5); print(8-9); print(4/3); print(3*4)","id":2},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"# This is a comment.\n# Texts starting with a hashtag (#) are ignored by Python.\n\"\"\"\nIf you want to write comments over several lines, you can put the text in three inverted commas.\nComments are great for explaining your code (to yourself and others)!\nAdd your own examples to this code block!\n\"\"\"\nprint(-2.3+1.26)\nprint(8**9)\nprint(4.5**3/2)\nprint(4.5**(3/2))","id":3},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 7 \nprint(a)","id":4},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 4 \nb = 5  \nprint(a+b)\nprint(a*b)\nprint(a/3)\nprint(a-b)","id":5},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 4 \nprint(a)\na = 7 + a\nprint(a)","id":6},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"# Programme for calculating the average speed\ns0 = 13157.6 # Odometer reading at the beginning\ns1 = 13160.0 # Odometer reading at 1st measurement\nt1 = 4 # Minutes from start of journey at 1st measurement\ns2 = 13177.4 # Odometer reading at 2nd measurement\nt2 = 16 # minutes from start of journey at 2nd measurement\ns3 = 13267.4 # Odometer reading at 3rd measurement\nt3 = 64 # minutes from start of journey at 3rd measurement\n# Average speed in km/h in ...\nv1 = (s1 - s0) / (t1 / 60) # ... 1st interval\nv2 = (s2 - s1) / ((t2 - t1) / 60) # ... 2nd interval\nv3 = (s3 - s2) / ((t3 - t2) / 60) # ... 3rd interval\nv_average = (s3 - s0) / (t3 / 60) # Total\nprint(v1)\nprint(v2)\nprint(v3)\nprint(\"Average: {} km/h\".format(v_average))","id":7},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nprint(a)\nb = 1.5\nprint(a*b)\nprint(a/b)","id":8},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nb = 5\nprint (a/b)","id":9},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nif a==15:\n  print (\"true\")\nelse: \n  print (\"false\")","id":10},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nb = \"hello\"\nprint(type(a).__name__)\nprint(type(b).__name__)","id":11},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"list = [2, -4, 5, 9, 12]\nprint(list)\nprint(list[4])","id":12},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"list = [2, -4, 5, 9, 12]\nprint(list[-1])","id":13},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"List = []\nList.append(4) # .append(x) appends the element x to the end of the list.\nList.append(-7)\nprint(List)\nList[1]=-9 # change the second value\nprint(List)","id":14},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"","id":15},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"List = [7, -3, -2, 11, 3]\nprint(List)\nList.pop(3) # .pop(i) deletes the element with index i.\nprint(List)\nList.insert(2,-4) # .insert(i, x) inserts the element x so that it receives the index i.\nprint(List)","id":16},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nb = 20\nif a>=b:\n    print(\"a is greater than or equal to b\")\nelse: \n    print(\"b is greater than a\")","id":17},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"","id":18},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 25 \nb = 20\nif a==b:\n    print(\"a is equal to b\")\nelif a>b: \n    print(\"a is greater than b\")\nelse: \n    print(\"b is greater than a\")","id":19},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 20 \nb = 20\nif a==b:\n    print(\"Case distinctions are super\")","id":20},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nb = 20\nwhile a<b: \n    a = a+1 #Loop instructions are always indented. This is usually done automatically\n    print(a)","id":21},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nb = 20\nfor i in range (a,b): \n    print(i+1)","id":22},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"a = 15 \nb = 20\nfor i in range(a,b,2): \n    print(i+1)","id":23},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"list = [\"blue\", \"purple\", \"red\", \"yellow\", \"red\", \"purple\", \"green\", \"red\"]\nx=0\nfor i in list: \n    if i==\"red\":\n        x+=1\nprint(x)\n\nfor i in list: \n    if i==\"purple\":\n        print(i)","id":24},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"fak = 1\nk = 1 \nn = 7","id":25},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"# Syntax of an empty dictionary\nmy_dict = {}\n\n# A dictionary with data\nstudent = {\n    \"name\": \"Anna\",\n    \"age\": 21,\n    \"subject\": \"computer science\"\n}\nprint(student)","id":26},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"true","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"student = {\n    \"name\": \"Anna\",\n    \"age\": 21,\n    \"subject\": \"computer science\"\n}\n# Access to the value with the key \"name\"\nprint(student[\"name\"])  \n\n# Access the value with the key \"age\"\nprint(student[\"age\"])\n\n# Change the value for the key \"age\"\nstudent[\"age\"] = 22\nprint(student[\"age\"])","id":27},{"options":{"autorun":"","fig-width":7,"message":"true","classes":"","comment":"","fig-cap":"","read-only":"false","context":"interactive","output":"true","out-height":"","results":"markup","label":"","dpi":72,"fig-height":5,"out-width":"700px","warning":"true"},"code":"student = {\n    \"name\": \"Anna\",\n    \"age\": 21,\n    \"subject\": \"computer science\"\n}\n\n# Add a new key\nstudent[\"graduationYear\"] = 2024\nprint(student)\n\n# Remove an entry with del\ndel student[\"subject\"]\nprint(student)\n\n# Remove with pop() (returns the removed value)\ngraduationYear = student.pop(\"graduationYear\")\nprint(graduationYear)","id":28}];
+globalThis.qpyodideCellDetails = [{"options":{"out-width":"700px","read-only":"true","message":"true","results":"markup","comment":"","autorun":"","context":"interactive","output":"true","out-height":"","dpi":72,"warning":"true","label":"","fig-width":7,"fig-height":5,"fig-cap":"","classes":""},"code":"print(\"Hello world!\")","id":1},{"options":{"out-width":"700px","read-only":"false","message":"true","results":"markup","comment":"","autorun":"","context":"interactive","output":"true","out-height":"","dpi":72,"warning":"true","label":"","fig-width":7,"fig-height":5,"fig-cap":"","classes":""},"code":"","id":2}];
 
 /* Set variable for backend 
 for Groq Server: "groq"
@@ -289,7 +281,6 @@ globalThis.backend = "groq";
 with feedback button: true
 without feedback button: false */
 globalThis.feedback = true;
-
 </script>
 <script type="module">
 // Declare startupMessageqpyodide globally
@@ -356,35 +347,125 @@ function qpyodideDisplayStartupMessage(showStartupMessage) {
     thirdInnerDiv.classList.add("quarto-title-meta-input");
     thirdInnerDiv.innerText = "";
 
+    // Create the fourth inner div element for "BaseUrl" 
+    const fourthInnerDiv = document.createElement("div");
+    fourthInnerDiv.setAttribute("id", "qpyodide-enter-baseUrl");
+    fourthInnerDiv.classList.add("quarto-title-meta-input");
+    fourthInnerDiv.innerText = "";
+
     if (globalThis.backend == "groq"){
-    var apiKeyInput = document.createElement('input');
-    apiKeyInput.type = 'text';
-    apiKeyInput.id = `apiKeyInput`;
-    apiKeyInput.placeholder = 'Enter your Groq API Key'; 
-    apiKeyInput.style.width = '600px'; // Adjust width as needed
+      var apiKeyInput = document.createElement('input');
+      apiKeyInput.type = 'text';
+      apiKeyInput.id = `apiKeyInput`;
+      apiKeyInput.placeholder = 'Enter your API Key'; 
+      apiKeyInput.style.width = '600px'; // Adjust width as needed
 
-    // Create the save button
-    var saveButton = document.createElement('button');
-    saveButton.id = 'saveApiKeyButton';
-    saveButton.className = 'btn  btn-default qpyodide-button qpyodide-button-saveKey';
-    saveButton.type = 'button';
-    saveButton.innerText = 'Save API Key';
-    saveButton.style.marginLeft = '10px'; // Adds space between input and button
+      // Create the save button
+      var saveButton = document.createElement('button');
+      saveButton.id = 'saveApiKeyButton';
+      saveButton.className = 'btn  btn-default qpyodide-button qpyodide-button-saveKey';
+      saveButton.type = 'button';
+      saveButton.innerText = 'Save API Key';
+      saveButton.style.margin = '10px';
 
-    // Add event listener to the button to save the API key in session storage
-    saveButton.addEventListener('click', function() {
-      var groqApiKey = apiKeyInput.value;
-      if (groqApiKey) {
-          sessionStorage.setItem('groqApiKey', groqApiKey);
-          alert('API Key saved successfully!');
-      } else {
-          alert('Please enter a valid API Key.');
+      // Add event listener to the button to save the API key in session storage
+      saveButton.addEventListener('click', function() {
+        var groqApiKey = apiKeyInput.value;
+        if (groqApiKey) {
+            sessionStorage.setItem('groqApiKey', groqApiKey);
+            alert('API Key saved successfully!');
+            checkAndHideSettings();
+        } else {
+            alert('Please enter a valid API Key.');
+        }
+      });
+
+      // Append the input field and save button to the div
+      fourthInnerDiv.appendChild(apiKeyInput);
+      fourthInnerDiv.appendChild(saveButton);
+      
+      var baseUrlInput = document.createElement('input');
+      baseUrlInput.type = 'text';
+      baseUrlInput.id = `baseUrlInput`;
+      baseUrlInput.placeholder = 'Enter your Base Url'; 
+      baseUrlInput.style.width = '600px'; // Adjust width as needed
+
+      // Create the save button
+      var saveButton2 = document.createElement('button');
+      saveButton2.id = 'saveBaseUrlButton';
+      saveButton2.className = 'btn  btn-default qpyodide-button qpyodide-button-saveUrl';
+      saveButton2.type = 'button';
+      saveButton2.innerText = 'Save Base Url';
+      saveButton2.style.margin = '10px';
+
+      // Add event listener to the button to save the API key in session storage
+      saveButton2.addEventListener('click', function() {
+        var baseUrl = baseUrlInput.value;
+        if (baseUrl) {
+            sessionStorage.setItem('baseUrlInput', baseUrl);
+            alert('Base Url saved successfully!');
+            checkAndHideSettings();
+        } else {
+            alert('Please enter a valid base Url.');
+        }
+      });
+
+      // Append the input field and save button to the div
+      thirdInnerDiv.appendChild(baseUrlInput);
+      thirdInnerDiv.appendChild(saveButton2);
+
+      // Create the gear icon
+      var settingsIcon = document.createElement('i');
+      settingsIcon.classList.add('fa-solid', 'fa-gear');
+      settingsIcon.id = 'settingsIcon';
+      settingsIcon.style.fontSize = '20px';
+      settingsIcon.style.cursor = 'pointer';
+      settingsIcon.style.display = 'inline-block';
+      settingsIcon.style.position = 'absolute';
+      settingsIcon.style.right = '0';
+
+      // Add the event to the gear icon to toggle the fields' visibility
+      settingsIcon.addEventListener('click', toggleSettings);
+
+      // Append the gear icon to the desired container
+      firstInnerDiv.appendChild(settingsIcon);
+      
+
+      // Function to toggle the visibility of input fields
+      function toggleSettings() {
+          var isVisible = apiKeyInput.style.display !== 'none';
+          
+          // Show or hide the fields
+          apiKeyInput.style.display = isVisible ? 'none' : 'inline-block';
+          saveButton.style.display = isVisible ? 'none' : 'inline-block';
+          baseUrlInput.style.display = isVisible ? 'none' : 'inline-block';
+          saveButton2.style.display = isVisible ? 'none' : 'inline-block';
       }
-    });
 
-    // Append the input field and save button to the div
-    thirdInnerDiv.appendChild(apiKeyInput);
-    thirdInnerDiv.appendChild(saveButton);
+      // Function to check if both values are saved and hide the fields if applicable
+      function checkAndHideSettings() {
+        var savedApiKey = sessionStorage.getItem('groqApiKey');
+        var savedBaseUrl = sessionStorage.getItem('baseUrlInput');
+        
+        // Both values must be present to hide the fields
+        if (savedApiKey && savedBaseUrl) {
+            toggleSettings(); // Hide fields
+        }
+      }
+
+      // Initial visibility of the fields based on saved values
+      document.addEventListener('DOMContentLoaded', function() {
+          // Prüfen, ob bereits Werte in Session Storage sind
+          var savedApiKey = sessionStorage.getItem('groqApiKey');
+          var savedBaseUrl = sessionStorage.getItem('baseUrlInput');
+          
+          // If values are saved, hide the fields
+          if (savedApiKey && savedBaseUrl) {
+              apiKeyInput.value = savedApiKey;
+              baseUrlInput.value = savedBaseUrl;
+              toggleSettings(); // Hide fields
+          }
+      });
     }
 
   // Describe the Pyodide state
@@ -400,6 +481,7 @@ function qpyodideDisplayStartupMessage(showStartupMessage) {
   firstInnerDiv.appendChild(secondInnerDiv);
   firstInnerDiv.appendChild(secondInnerDivContents);
   firstInnerDiv.appendChild(thirdInnerDiv);
+  firstInnerDiv.appendChild(fourthInnerDiv);
   quartoTitleMeta.appendChild(firstInnerDiv);
 
   // Determine where to insert the quartoTitleMeta element
@@ -489,42 +571,12 @@ const initializePyodideTimerEnd = performance.now();
 globalThis._qpyodideGetInstance = function() {
     return qpyodideInstance;
 }
-
 </script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
-<body class="nav-sidebar docked nav-fixed">
+<body class="nav-fixed fullcontent">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -535,28 +587,13 @@ window.Quarto = {
     <span class="navbar-title">Python Tutorial</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Homepage</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./tutorial.html" aria-current="page"> 
-<span class="menu-text">Tutorial</span></a>
-  </li>  
-</ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./../de/tutorial.html"> 
-<span class="menu-text">Deutsch</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./../en/tutorial.html"> 
+    <a class="nav-link" href="./../_site/index.html"> 
 <span class="menu-text">English</span></a>
   </li>  
 </ul>
@@ -565,133 +602,12 @@ window.Quarto = {
 </div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
-    </div>
-  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Homepage</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./../en/index.html#introduction" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./../en/index.html#what-is-python" class="sidebar-item-text sidebar-link">
- <span class="menu-text">What is Python?</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./../en/index.html#how-can-i-use-python-in-this-tutorial" class="sidebar-item-text sidebar-link">
- <span class="menu-text">How can I use Python in this tutorial?</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Tutorial</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./../en/tutorial.html#basic-arithmetic-operations" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Basic arithmetic operations</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./../en/tutorial.html#variables" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Variables</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./../en/tutorial.html#datatypes" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Datatypes</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./../en/tutorial.html#lists" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Lists</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./../en/tutorial.html#conditions" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Conditions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./../en/tutorial.html#loops" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Loops</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./../en/tutorial.html#dictionaries-1" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Dictionaries</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#basic-arithmetic-operations" id="toc-basic-arithmetic-operations" class="nav-link active" data-scroll-target="#basic-arithmetic-operations">Basic arithmetic operations</a></li>
-  <li><a href="#variables" id="toc-variables" class="nav-link" data-scroll-target="#variables">Variables</a></li>
-  <li><a href="#datatypes" id="toc-datatypes" class="nav-link" data-scroll-target="#datatypes">Datatypes</a></li>
-  <li><a href="#lists" id="toc-lists" class="nav-link" data-scroll-target="#lists">Lists</a></li>
-  <li><a href="#conditions" id="toc-conditions" class="nav-link" data-scroll-target="#conditions">Conditions</a></li>
-  <li><a href="#loops" id="toc-loops" class="nav-link" data-scroll-target="#loops">Loops</a></li>
-  <li><a href="#dictionaries-1" id="toc-dictionaries-1" class="nav-link" data-scroll-target="#dictionaries-1">Dictionaries</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
@@ -708,124 +624,12 @@ window.Quarto = {
 
 
 
-<section id="basic-arithmetic-operations" class="level1">
-<h1>Basic arithmetic operations</h1>
-<p>Python can easily be used as an ordinary calculator. Simple arithmetic operations can be carried out with Python. An asterisk <code>*</code> is used for multiplication in Python. You can divide in Python with the slash <code>/</code>. The result is output using the <code>print()</code> command. You can see a few examples in the following code block. Press the <strong>RunCode</strong> button to execute the Python programme and display the results below the block.</p>
+<section id="minimal-example" class="level1">
+<h1>Minimal Example</h1>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>You can also write several instructions in one line by separating them with a semicolon <code>;</code>. In the output, however, each instruction appears on a new line.</p>
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>Try it out for yourself! Think up your own examples and write them in the code block or click on the <strong>AddNewCodeBlock</strong> button and write your own examples in the new code block. You can also test what happens when brackets are omitted or lines are left blank.</p>
-<p>To calculate powers in Python, write <code>x**n</code> for <span class="math inline">\(x^n\)</span>. Execute the next example code and try it yourself.</p>
-<div id="qpyodide-insertion-location-3"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>Parenthesis is also very important in Python, as can be seen in the last two examples. Variables are very important for carrying out longer calculations, otherwise it quickly becomes confusing. In addition, results and numbers can be reused in other places with the help of variables. We will therefore deal with variables in the following. It is important to emphasise the difference to variables in mathematics.</p>
-</section>
-<section id="variables" class="level1">
-<h1>Variables</h1>
-<p>Firstly, take a look at the following code example.</p>
-<div id="qpyodide-insertion-location-4"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>This is a variable assignment. The variables can be used for the calculation after the assignment. You can see a few examples in the following code:</p>
-<div id="qpyodide-insertion-location-5"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>The following example illustrates the difference to variables in mathematics:</p>
-<div id="qpyodide-insertion-location-6"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>As you can see, variables can change or be reassigned. In Python, a variable always has the value that was last assigned to it. Complete the code example above so that <span class="math inline">\(a\)</span> receives a new value and output it.</p>
-<p>Instead of individual instructions, let’s take a look at an entire programme. Let’s imagine that we drive a long distance by car and note down the mileage of the vehicle at the start of the journey and at certain points during the journey together with the journey time so far. We can use this information to calculate the average speed of the entire journey and the partial intervals. A simple Python programme that does this for us is the following:</p>
-<div id="qpyodide-insertion-location-7"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>This example also shows that variables can have more than one letter. In Python, variables can also be defined by whole words, which is also useful to better understand the code with suitable variable names. However, variable names must not contain spaces and must not begin with a number!</p>
-<p>Try changing the code so that the calculation is extended by a 4th and 5th measurement. In the fourth measurement, the kilometre margin was at 13281km and 75 minutes after the start of the journey. In the fifth measurement, the mileage was 13334km and 119 minutes after the start of the journey. These calculations should also be output with the <code>print()</code> function.</p>
-</section>
-<section id="datatypes" class="level1">
-<h1>Datatypes</h1>
-<p>There are various data types that are differentiated in Python. Integers are called <strong>integers</strong>. Decimal numbers are called <strong>float</strong>. As soon as a decimal number occurs in a calculation, the result is also a float, even if it is actually an integer. You can see this in the following example:</p>
-<div id="qpyodide-insertion-location-8"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>The division always results in a floating point number, even if one integer is divided by another:</p>
-<div id="qpyodide-insertion-location-9"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>Another data type is the <strong>Boolean</strong>, which can only accept the values True or False. Execute the following code and change it so that “false” is the output.</p>
-<div id="qpyodide-insertion-location-10"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>In the example above, we used a comparison operator <code>==</code> to check for equality. If you want to check whether <span class="math inline">\(a\)</span> is not equal to a certain value, let’s say <span class="math inline">\(7\)</span>, use <code>a!=7</code>. Now rewrite the programme so that you query whether <span class="math inline">\(a\)</span> is not equal to <span class="math inline">\(8\)</span>. If this is the case, write “true”, if not, write “false”.</p>
-<p>If you do not know the data type of a value, you can display it with the <code>type</code> command. This works as follows on this website within the code environment:</p>
-<div id="qpyodide-insertion-location-11"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p><span class="math inline">\(a\)</span> is therefore of type integer and <span class="math inline">\(b\)</span> is a string. Strings are character strings and can contain all possible characters. They are generated using inverted commas. Everything within the inverted commas is output.</p>
-</section>
-<section id="lists" class="level1">
-<h1>Lists</h1>
-<p>In addition to the numerical data types, there are others in which several numbers can be represented in a set. These are called <strong>lists</strong> and can be created directly with numbers or left empty. Consider the following examples:</p>
-<div id="qpyodide-insertion-location-12"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>In the above example, a list of five numbers is initialised. The list and the fifth entry in the list are then output. The reason why we use <code>List[4]</code> and not <code>List[5]</code> is because the index of the list entries starts at zero. So the first list entry is at <code>List[0]</code> and the fifth at <code>List[4]</code>. The list entries can also be accessed backwards. Thus <code>List[-1]</code> is the last, <code>List[-2]</code> the penultimate and so on.</p>
-<div id="qpyodide-insertion-location-13"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>In the next example, we will create an empty list and then add two entries. We will then change one of the entries. Note the output:</p>
-<div id="qpyodide-insertion-location-14"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>Try it yourself and create a list with the entries <span class="math inline">\(2, -13, 6\)</span> and <span class="math inline">\(4\)</span>. Output the list. Change the second entry to a <span class="math inline">\(4\)</span> and print the new list.</p>
-<div id="qpyodide-insertion-location-15"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>There are also other list functions. For example, an element can be deleted from a list or inserted at a specific position. Consider the following example:</p>
-<div id="qpyodide-insertion-location-16"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-</section>
-<section id="conditions" class="level1">
-<h1>Conditions</h1>
-<p>We have already seen a case distinction in the data types. With a case distinction, you want to distinguish between two or more cases. You can use <code>if</code> queries to query conditions. Translated, this means “if <strong>x</strong>, make <strong>y</strong>, otherwise make <strong>z</strong>”. Consider the following example:</p>
-<div id="qpyodide-insertion-location-17"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>Please note: In Python, no brackets are required after <code>if</code>, unlike <code>print</code>. The reason for this is that <code>if</code> is a keyword, whereas <code>print</code> is a function. With functions, brackets are always required to pass the arguments!</p>
-<p>Try it out for yourself and write a code in which you differentiate between <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>. If <span class="math inline">\(a\)</span> is equal to <span class="math inline">\(b\)</span>, a corresponding text should be output and if they are different, a correspondingly different text should be output.</p>
-<div id="qpyodide-insertion-location-18"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>If you want to distinguish between more than two cases, you can use <code>elif</code> between <code>if</code> and <code>else</code>. This is the short version for <code>else if</code>. Consider the following code:</p>
-<div id="qpyodide-insertion-location-19"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>It is not always necessary to use if and else. You can also just use if if you don’t want to do anything in the else case:</p>
-<div id="qpyodide-insertion-location-20"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>Change the above code once and try out what happens if <span class="math inline">\(a\)</span> is not equal to <span class="math inline">\(b\)</span>.</p>
-</section>
-<section id="loops" class="level1">
-<h1>Loops</h1>
-<p>If a calculation is to be performed several times in succession, the code can be simplified. This is possible with the help of loops. A <code>while</code> loop repeats the code as long as a condition is true:</p>
-<div id="qpyodide-insertion-location-21"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>As you can see, in the example, the value of <span class="math inline">\(a\)</span> increases by <span class="math inline">\(1\)</span> and the loop ends when the value of <span class="math inline">\(a\)</span> is equal to the value of <span class="math inline">\(b\)</span>.</p>
-<p><strong>Attention!</strong> If <code>a=a+1</code> was not included in the loop, the loop would continue to run endlessly. The cancellation condition is missing and the execution must be stopped manually.</p>
-<p>Instead of <code>while</code>, <code>for</code> can also be used. The <code>for</code> keyword requires a variable that is checked before the loop is entered. In the following code example, this is the variable <code>i</code>. It automatically increases by <span class="math inline">\(1\)</span> after each loop pass. Do you recognise the difference to the while loop?</p>
-<div id="qpyodide-insertion-location-22"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>The <code>for</code>-loop iterates over a sequence. The keyword <code>range</code> describes the interval from <span class="math inline">\(a\)</span> to <span class="math inline">\(b\)</span>. The first number, in this case <span class="math inline">\(a\)</span>, is inside the interval, but the second number is outside the interval, in this case <span class="math inline">\(b\)</span>.</p>
-<p>A <code>for</code>-loop can also be used with an increment other than <span class="math inline">\(1\)</span>.</p>
-<div id="qpyodide-insertion-location-23"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>It is also possible to search through a list using a <code>for</code>-loop. Consider the following examples:</p>
-<div id="qpyodide-insertion-location-24"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>Try it out for yourself by using the previous lessons to write a small programme that calculates the factorial of 7. Display the numbers on the screen in between to see what is calculated and how. You can decide for yourself whether you want to use <code>while</code> or <code>for</code>.</p>
-<div id="qpyodide-insertion-location-25"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-</section>
-<section id="dictionaries-1" class="level1">
-<h1>Dictionaries</h1>
-<p>A dictionary is a collection of key-value pairs that are very useful in Python. Unlike lists, which are a sequential collection of values, a dictionary assigns a unique key to each value. A dictionary is unordered, changeable and does not allow duplicate keys. Consider the following example:</p>
-<div id="qpyodide-insertion-location-26"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>As you can see, the dictionary is created with curly brackets. Within the brackets, the pairs are separated by a colon. In this example, “name”, “age” and “subject” are the keys, and “Anna”, 21 and “computer science” are the corresponding values.</p>
-<div id="qpyodide-insertion-location-27"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>As the example above shows, the value can be accessed by entering the corresponding key, just as with lists. The value can also be changed by assigning a new one to the key.</p>
-<p>Another key-value pair can also be added in a similar way. You can use the <code>pop()</code> method or the <code>del</code> instruction to remove entries from the dictionary:</p>
-<div id="qpyodide-insertion-location-28"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>Add an entry for “hobby” to the dictionary above and output the dictionary.</p>
 
 
 </section>
@@ -1508,21 +1312,34 @@ class InteractiveCell extends BaseCell {
         outputGraphAreaDiv.id = `qpyodide-output-graph-area-${this.id}`;
         outputGraphAreaDiv.className = 'qpyodide-output-graph-area';
 
+        // Create the collapsible `details` and `summary` element
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        details.open = true; // Open by default
+        summary.textContent = "Show Python Code"; // Text for the summary element
+
+        // Add the toolbar and console to `details`
+        details.appendChild(summary);
+        details.appendChild(toolbarDiv); // Add the toolbar
+
+        // Add the console area (editorDiv and outputCodeAreaDiv) to `details`
+        consoleAreaDiv.appendChild(editorDiv);
+        consoleAreaDiv.appendChild(outputCodeAreaDiv);
+        if (globalThis.feedback == true && this.options['read-only'] === "false") {
+            consoleAreaDiv.appendChild(outputFeedbackAreaDiv);
+        }
+
+        details.appendChild(consoleAreaDiv); // Add the console
+        details.appendChild(outputGraphAreaDiv); // Add the output graph area
+
+        // Append the `details` element to the main div
+        mainDiv.appendChild(details);
+
+
         // Append buttons to the toolbar
         toolbarDiv.appendChild(leftButtonsDiv);
         toolbarDiv.appendChild(middleToolBarDiv);
         toolbarDiv.appendChild(rightButtonsDiv);
-        
-
-        // Append all elements to the main div
-        mainDiv.appendChild(toolbarDiv);
-        consoleAreaDiv.appendChild(editorDiv);
-        consoleAreaDiv.appendChild(outputCodeAreaDiv);
-        if (globalThis.feedback == true && this.options['read-only'] == "false") {
-            consoleAreaDiv.appendChild(outputFeedbackAreaDiv);
-        }
-        mainDiv.appendChild(consoleAreaDiv);
-        mainDiv.appendChild(outputGraphAreaDiv);
 
         // Insert the dynamically generated object at the document location.
         this.insertionLocation.appendChild(mainDiv);
@@ -1534,6 +1351,20 @@ class InteractiveCell extends BaseCell {
 
         // Create main div element
         this.id = this.id+".2";
+         
+        // Create details element
+        var detailsElement = document.createElement('details');
+        detailsElement.id = `qpyodide-details-${this.id}`;
+        detailsElement.open = true; 
+
+        // Create summary element
+        var summaryElement = document.createElement('summary');
+        summaryElement.textContent = "Show Python Code"; // Text for the summary
+        summaryElement.className = "qpyodide-summary"; // Optional class for styling
+
+        // Append summary to details
+        detailsElement.appendChild(summaryElement);
+
         var mainDiv = document.createElement('div');
         mainDiv.id = `qpyodide-interactive-area-${this.id}`;
         mainDiv.className = `qpyodide-interactive-area`;
@@ -1670,8 +1501,11 @@ class InteractiveCell extends BaseCell {
         mainDiv.appendChild(consoleAreaDiv);
         mainDiv.appendChild(outputGraphAreaDiv2);
 
-        // Insert the dynamically generated object at the document location.
-        this.insertionLocation.appendChild(mainDiv);
+        // Append main div to details
+        detailsElement.appendChild(mainDiv);
+
+        // Insert the details element at the document location.
+        this.insertionLocation.appendChild(detailsElement);
 
         // Unlock interactive buttons
         qpyodideSetInteractiveButtonState(
@@ -1860,6 +1694,9 @@ class InteractiveCell extends BaseCell {
             if(thiz.outputCodeDiv.classList.contains('has-content')){
                 thiz.outputCodeDiv.innerHTML = "";
             }
+            if(thiz.outputGraphDiv.classList.contains('has-content')){
+                thiz.outputGraphDiv.innerHTML = "";
+            }
         };
 
         if (thiz.options['read-only'] == "false") {
@@ -1867,7 +1704,7 @@ class InteractiveCell extends BaseCell {
             document.addEventListener('DOMContentLoaded', function () {
                 if(globalThis.backend == "groq"){
                     // Check if an API key is stored in sessionStorage
-                    const storedApiKey = sessionStorage.getItem('groqApiKey');
+                    const storedApiKey = sessionStorage.getItem('apiKey');
                     if (storedApiKey) {
                         document.getElementById('apiKeyInput').value = storedApiKey;
                     }
@@ -1920,69 +1757,107 @@ class InteractiveCell extends BaseCell {
                 const runtime_prompt = "\nHere is the output of the python interpreter:\n";
 
             
-                // Prepare the request data
-                const requestData = {
-                    messages:  
-                    [{role: "system", content: system_prompt},
-                    {role: "user", content: runtime_prompt + runtime_message + prompt1 + data + prompt2 }],
-                    model: "mixtral-8x7b-32768"
-                };
 
                 if(globalThis.backend == "groq"){
-                    const url = "https://api.groq.com/openai/v1/chat/completions";
-                    const groqApiKey = document.getElementById('apiKeyInput').value;
-                    if (!groqApiKey) {
-                        alert('Please enter your GROQ API Key.');
+                    const url = document.getElementById('baseUrlInput').value; 
+                    const apiKey = document.getElementById('apiKeyInput').value;
+                    const modelsUrl = `${url}/models`; 
+                    const feedbackUrl = `${url}/chat/completions`;
+                    if (!apiKey) {
+                        alert('Please enter your API Key.');
                         return;
                     }
-                    // Send the request to the GROQ API
-                    fetch(url, {
-                        method: "POST",
+                    // Send the request to the API
+                    fetch(modelsUrl, {
+                        method: "GET",
                         headers: {
-                            "Authorization": `Bearer ${groqApiKey}`,
+                            "Authorization": `Bearer ${apiKey}`,
                             "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify(requestData)
+                        }
                     })
                     .then(response => response.json())
-                    .then(data => {
-                        // Clear the existing feedback in the outputFeedbackDiv
-                        thiz.outputFeedbackDiv.innerHTML = "";
-                        // Get the feedback from the API response
-                        const feedback = data.choices[0].message.content;
+                    .then(modelsData => {
+                        console.log("Model list:", modelsData);
 
-                        // Function to replace \n with <br>
-                        function replaceNewlinesWithBr(text) {
-                            return text.replace(/\n/g, '<br>');
+                         // Extrahiere die Modell-IDs aus dem `data`-Array
+                        const modelIds = modelsData.data.map(model => model.id);
+                        let selectedModel = "mixtral-8x7b-32768";
+                        if (!modelIds.includes(selectedModel)) {
+                            selectedModel = modelIds[0];
                         }
+                        console.log("Selected model:", selectedModel);
+                    
+                    
+                        // Prepare the request data
+                        const requestData = {
+                            messages:  
+                            [{role: "system", content: system_prompt},
+                            {role: "user", content: runtime_prompt + runtime_message + prompt1 + data + prompt2 }],
+                            model: selectedModel
+                        };
+                        
 
-                        // Create the inner div element for the feedback header 
-                        const feedbackHeaderDiv = document.createElement("div");
-                        feedbackHeaderDiv.setAttribute("id", "feedback-label");
-                        feedbackHeaderDiv.innerHTML = "AI-Feedback:";
-                        thiz.outputFeedbackDiv.appendChild(feedbackHeaderDiv);
-                        thiz.outputFeedbackDiv.firstChild.style.textDecoration = "underline";
-                        thiz.outputFeedbackDiv.firstChild.style.marginBottom = "20px";
-                        thiz.outputFeedbackDiv.firstChild.style.fontSize = "large";
+                        
 
-                        // Create a new element to display the feedback
-                        const feedbackElement = document.createElement('div');
-                        feedbackElement.innerHTML = replaceNewlinesWithBr(feedback);
+                        fetch(feedbackUrl, {
+                            method: "POST",
+                            headers: {
+                                "Authorization": `Bearer ${apiKey}`,
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(requestData)
+                        })
+                        .then(feedbackresponse => feedbackresponse.json())
+                        .then(data => {
+                            // Clear the existing feedback in the outputFeedbackDiv
+                            thiz.outputFeedbackDiv.innerHTML = "";
+                            // Get the feedback from the API response
+                            const feedback = data.choices[0].message.content;
 
-                        // Append the feedback element below the code field
-                        thiz.outputFeedbackDiv.appendChild(feedbackElement);
+                            // Function to replace \n with <br>
+                            function replaceNewlinesWithBr(text) {
+                                return text.replace(/\n/g, '<br>');
+                            }
+
+                            // Create the inner div element for the feedback header 
+                            const feedbackHeaderDiv = document.createElement("div");
+                            feedbackHeaderDiv.setAttribute("id", "feedback-label");
+                            feedbackHeaderDiv.innerHTML = "AI-Feedback:";
+                            thiz.outputFeedbackDiv.appendChild(feedbackHeaderDiv);
+                            thiz.outputFeedbackDiv.firstChild.style.textDecoration = "underline";
+                            thiz.outputFeedbackDiv.firstChild.style.marginBottom = "20px";
+                            thiz.outputFeedbackDiv.firstChild.style.fontSize = "large";
+
+                            // Create a new element to display the feedback
+                            const feedbackElement = document.createElement('div');
+                            feedbackElement.innerHTML = replaceNewlinesWithBr(feedback);
+
+                            // Append the feedback element below the code field
+                            thiz.outputFeedbackDiv.appendChild(feedbackElement);
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('Error requesting the API: ' + error);
+                        });
                     })
                     .catch(error => {
-                        console.error('Error:', error);
-                        alert('Fehler beim Anfordern der API: ' + error);
+                        console.error('Error fetching models:', error);
+                        alert('Error when retrieving the model list: ' + error);
                     });
                 }
 
+
                 if(globalThis.backend == "flask"){
+                    // Prepare the request data
+                    const requestData = {
+                        messages:  
+                        [{role: "system", content: system_prompt},
+                        {role: "user", content: runtime_prompt + runtime_message + prompt1 + data + prompt2 }]
+                    };
                     // URL of the Flask server
                     const url = "http://127.0.0.1:5000/api/feedback"; 
 
-                    // Send the request to the GROQ API
+                    // Send the request to the server
                     fetch(url, {
                         method: "POST",
                         headers: {
@@ -1992,43 +1867,53 @@ class InteractiveCell extends BaseCell {
                     })
                     .then(response => response.json())
                     .then(data => {
-                        // Clear the existing feedback in the outputFeedbackDiv
-                        thiz.outputFeedbackDiv.innerHTML = "";
-                        // Get the feedback from the API response
-                        const feedback = data.choices[0].message.content;
+                        if (data && data.choices && data.choices.length > 0) {
+                            // Clear the existing feedback in the outputFeedbackDiv
+                            thiz.outputFeedbackDiv.innerHTML = "";
+                            // Get the feedback from the API response
+                            const feedback = data.choices[0].message.content;
 
-                        // Function to replace \n with <br>
-                        function replaceNewlinesWithBr(text) {
-                            return text.replace(/\n/g, '<br>');
+                             // Log the entire model list and the selected model
+                            console.log("Model list: ", data.model_list); 
+                            console.log("Selected model: ", data.selected_model);
+
+                            // Function to replace \n with <br>
+                            function replaceNewlinesWithBr(text) {
+                                return text.replace(/\n/g, '<br>');
+                            }
+
+                            // Create the inner div element for the feedback header 
+                            const feedbackHeaderDiv = document.createElement("div");
+                            feedbackHeaderDiv.setAttribute("id", "feedback-label");
+                            feedbackHeaderDiv.innerHTML = "AI-Feedback:";
+                            thiz.outputFeedbackDiv.appendChild(feedbackHeaderDiv);
+                            thiz.outputFeedbackDiv.firstChild.style.textDecoration = "underline";
+                            thiz.outputFeedbackDiv.firstChild.style.marginBottom = "20px";
+                            thiz.outputFeedbackDiv.firstChild.style.fontSize = "large";
+
+                            // Create a new element to display the feedback
+                            const feedbackElement = document.createElement('div');
+                            feedbackElement.innerHTML = replaceNewlinesWithBr(feedback);
+
+                            // Append the feedback element below the code field
+                            thiz.outputFeedbackDiv.appendChild(feedbackElement);
+                        }else {
+                            console.error("Error: 'choices' field is missing or empty in the API response.");
+                            alert("Error when retrieving feedback: 'choices' field not available or empty.");
                         }
-
-                        // Create the inner div element for the feedback header 
-                        const feedbackHeaderDiv = document.createElement("div");
-                        feedbackHeaderDiv.setAttribute("id", "feedback-label");
-                        feedbackHeaderDiv.innerHTML = "AI-Feedback:";
-                        thiz.outputFeedbackDiv.appendChild(feedbackHeaderDiv);
-                        thiz.outputFeedbackDiv.firstChild.style.textDecoration = "underline";
-                        thiz.outputFeedbackDiv.firstChild.style.marginBottom = "20px";
-                        thiz.outputFeedbackDiv.firstChild.style.fontSize = "large";
-
-                        // Create a new element to display the feedback
-                        const feedbackElement = document.createElement('div');
-                        feedbackElement.innerHTML = replaceNewlinesWithBr(feedback);
-
-                        // Append the feedback element below the code field
-                        thiz.outputFeedbackDiv.appendChild(feedbackElement);
                     })
                     .catch(error => {
                         console.error('Error:', error);
-                        alert('Fehler beim Anfordern der API: ' + error);
+                        alert('Error when requesting the API:  ' + error);
                     });
                 }
 
                 thiz.outputFeedbackDiv.classList.add('has-content');
                 };
             })};
+            
 
-            // Füge einen Event Listener hinzu, um die Funktion aufzurufen, wenn der Button geklickt wird
+            // Add an event listener to call the function when the button is clicked
             thiz.addCodeBlockButton.onclick = function () {
                 thiz.setupNewElement();
                 thiz.setupNewMonacoEditor();
@@ -2206,122 +2091,160 @@ class InteractiveCell extends BaseCell {
             if(thiz.outputCodeDiv2.classList.contains('has-content')){
                 thiz.outputCodeDiv2.innerHTML = "";
             }
+            if(thiz.outputGraphDiv2.classList.contains('has-content')){
+                thiz.outputGraphDiv2.innerHTML = "";
+            }
         };
 
         
 
-        // Add a click event listener to the feedback button
+        
+
         thiz.feedbackButton.onclick = async function () {
             const system_prompt = "You are an AI Assistant, specialized in coding issues. You give concise answers, without asking further questions.";
             const prompt1 = "Review the following Python code for errors and provide feedback. The code output, including any syntax errors, will be provided for detailed analysis. This is the source code of the user:\n"; 
             const prompt2 = "Your feedback should highlight both the strengths of the code and any potential errors, providing explanations where necessary. While you may offer tips for improvement, avoid providing exact code solutions. Focus on guiding the user towards better practices and understanding. Structure the feedback like this: Syntax errors: \n Strengths of the code: \n Potential improvements:\n ";    
-            // Retrieve current code data 
+            // Retrieve current code data  
             const data = thiz.newEditor.getValue();
-
+            
 
             let runtime_message;
+            try {
+                // Check if we have an execution lock
+                if (thiz.executeLock) return; 
+                
+                thiz.disableInteractiveCells();
+
+                // Force wait procedure
+                await mainPyodide;
+
+                // Clear the output stock
+                qpyodideResetOutputArray();
+
+                // Obtain results from the base class
                 try {
-                    // Check if we have an execution lock
-                    if (thiz.executeLock) return; 
-                    
-                    thiz.disableInteractiveCells();
+                    // Always check to see if the user adds new packages
+                    await mainPyodide.loadPackagesFromImports(data);
 
-                    // Force wait procedure
-                    await mainPyodide;
+                    // Process result
+                    const output = await mainPyodide.runPythonAsync(data);
 
-                    // Clear the output stock
-                    qpyodideResetOutputArray();
-
-                    // Obtain results from the base class
-                    try {
-                        // Always check to see if the user adds new packages
-                        await mainPyodide.loadPackagesFromImports(data);
-
-                        // Process result
-                        const output = await mainPyodide.runPythonAsync(data);
-
-                        // Add output
-                        qpyodideAddToOutputArray(output, "stdout");
-                    } catch (err) {
-                        // Add error message
-                        qpyodideAddToOutputArray(err, "stderr");
-                        // TODO: There has to be a way to remove the Pyodide portion of the errors... 
-                    }
-
-                runtime_message = qpyodideRetrieveOutput(); 
-                // Re-enable execution
-                thiz.enableInteractiveCells();
-                } catch (error) {
-                    runtime_message = `Error: ${error.message}`;
+                    // Add output
+                    qpyodideAddToOutputArray(output, "stdout");
+                } catch (err) {
+                    // Add error message
+                    qpyodideAddToOutputArray(err, "stderr");
+                    // TODO: There has to be a way to remove the Pyodide portion of the errors... 
                 }
 
+            runtime_message = qpyodideRetrieveOutput(); 
+            // Re-enable execution
+            thiz.enableInteractiveCells();
+            } catch (error) {
+                runtime_message = `Error: ${error.message}`;
+            }
             const runtime_prompt = "\nHere is the output of the python interpreter:\n";
 
-            // Prepare the request data
-            const requestData = {
-                messages:  
-                [{role: "system", content: system_prompt},
-                {role: "user", content: runtime_prompt + runtime_message + prompt1 + data + prompt2 }],
-                model: "mixtral-8x7b-32768"
-            };
-
+        
 
             if(globalThis.backend == "groq"){
-                const url = "https://api.groq.com/openai/v1/chat/completions";
-                const groqApiKey = document.getElementById('apiKeyInput').value; // Get the API key from the input field
-
-                if (!groqApiKey) {
-                    alert('Please enter your GROQ API Key.');
+                const url = document.getElementById('baseUrlInput').value; 
+                const apiKey = document.getElementById('apiKeyInput').value;
+                const modelsUrl = `${url}/models`; 
+                const feedbackUrl = `${url}/chat/completions`;
+                if (!apiKey) {
+                    alert('Please enter your API Key.');
                     return;
                 }
-
-                // Send the request to the GROQ API
-                fetch(url, {
-                    method: "POST",
+                // Send the request to the API
+                fetch(modelsUrl, {
+                    method: "GET",
                     headers: {
-                        "Authorization": `Bearer ${groqApiKey}`,
+                        "Authorization": `Bearer ${apiKey}`,
                         "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(requestData)
+                    }
                 })
                 .then(response => response.json())
-                .then(data => {
-                    // Clear the existing feedback in the outputFeedbackDiv
-                    thiz.outputFeedbackDiv2.innerHTML = "";
-                    // Get the feedback from the API response
-                    const feedback = data.choices[0].message.content;
+                .then(modelsData => {
+                    console.log("Model list:", modelsData);
 
-                    // Function to replace \n with <br>
-                    function replaceNewlinesWithBr(text) {
-                        return text.replace(/\n/g, '<br>');
+                    const modelIds = modelsData.data.map(model => model.id);
+                    let selectedModel = "mixtral-8x7b-32768";
+                    if (!modelIds.includes(selectedModel)) {
+                        selectedModel = modelIds[0];
                     }
+                    console.log("Selected model:", selectedModel);
+                
+                
+                    // Prepare the request data
+                    const requestData = {
+                        messages:  
+                        [{role: "system", content: system_prompt},
+                        {role: "user", content: runtime_prompt + runtime_message + prompt1 + data + prompt2 }],
+                        model: selectedModel
+                    };
+                    
 
-                    // Create the inner div element for the feedback header 
-                    const feedbackHeaderDiv = document.createElement("div");
-                    feedbackHeaderDiv.setAttribute("id", "feedback-label");
-                    feedbackHeaderDiv.innerHTML = "AI-Feedback:";
-                    thiz.outputFeedbackDiv2.appendChild(feedbackHeaderDiv);
-                    thiz.outputFeedbackDiv2.firstChild.style.textDecoration = "underline";
-                    thiz.outputFeedbackDiv2.firstChild.style.marginBottom = "20px";
-                    thiz.outputFeedbackDiv2.firstChild.style.fontSize = "large";
+                    
 
-                    // Create a new element to display the feedback
-                    const feedbackElement = document.createElement('div');
-                    feedbackElement.innerHTML = replaceNewlinesWithBr(feedback);
+                    fetch(feedbackUrl, {
+                        method: "POST",
+                        headers: {
+                            "Authorization": `Bearer ${apiKey}`,
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(requestData)
+                    })
+                    .then(feedbackresponse => feedbackresponse.json())
+                    .then(data => {
+                        // Clear the existing feedback in the outputFeedbackDiv
+                        thiz.outputFeedbackDiv2.innerHTML = "";
+                        // Get the feedback from the API response
+                        const feedback = data.choices[0].message.content;
 
-                    // Append the feedback element below the code field
-                    thiz.outputFeedbackDiv2.appendChild(feedbackElement);
+                        // Function to replace \n with <br>
+                        function replaceNewlinesWithBr(text) {
+                            return text.replace(/\n/g, '<br>');
+                        }
+
+                        // Create the inner div element for the feedback header 
+                        const feedbackHeaderDiv = document.createElement("div");
+                        feedbackHeaderDiv.setAttribute("id", "feedback-label");
+                        feedbackHeaderDiv.innerHTML = "AI-Feedback:";
+                        thiz.outputFeedbackDiv2.appendChild(feedbackHeaderDiv);
+                        thiz.outputFeedbackDiv2.firstChild.style.textDecoration = "underline";
+                        thiz.outputFeedbackDiv2.firstChild.style.marginBottom = "20px";
+                        thiz.outputFeedbackDiv2.firstChild.style.fontSize = "large";
+
+                        // Create a new element to display the feedback
+                        const feedbackElement = document.createElement('div');
+                        feedbackElement.innerHTML = replaceNewlinesWithBr(feedback);
+
+                        // Append the feedback element below the code field
+                        thiz.outputFeedbackDiv2.appendChild(feedbackElement);
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error when requesting the API: ' + error);
+                    });
                 })
                 .catch(error => {
-                    console.error('Error:', error);
-                    alert('Fehler beim Anfordern der API: ' + error);
+                    console.error('Error fetching models:', error);
+                    alert('Error when retrieving the model list: ' + error);
                 });
             }
+            
             if(globalThis.backend == "flask"){
+                // Prepare the request data
+                const requestData = {
+                    messages:  
+                    [{role: "system", content: system_prompt},
+                    {role: "user", content: runtime_prompt + runtime_message + prompt1 + data + prompt2 }]
+                };
                 // URL of the Flask server
                 const url = "http://127.0.0.1:5000/api/feedback"; 
 
-                // Send the request to the flask server
+                // Send the request to the server
                 fetch(url, {
                     method: "POST",
                     headers: {
@@ -2331,37 +2254,47 @@ class InteractiveCell extends BaseCell {
                 })
                 .then(response => response.json())
                 .then(data => {
-                    // Clear the existing feedback in the outputFeedbackDiv
-                    thiz.outputFeedbackDiv2.innerHTML = "";
-                    // Get the feedback from the API response
-                    const feedback = data.choices[0].message.content;
+                    if (data && data.choices && data.choices.length > 0) {
+                        // Clear the existing feedback in the outputFeedbackDiv
+                        thiz.outputFeedbackDiv2.innerHTML = "";
+                        // Get the feedback from the API response
+                        const feedback = data.choices[0].message.content;
 
-                    // Function to replace \n with <br>
-                    function replaceNewlinesWithBr(text) {
-                        return text.replace(/\n/g, '<br>');
+                         // Log the entire model list and the selected model
+                        console.log("Model list: ", data.model_list); 
+                        console.log("Selected model: ", data.selected_model);
+
+                        // Function to replace \n with <br>
+                        function replaceNewlinesWithBr(text) {
+                            return text.replace(/\n/g, '<br>');
+                        }
+
+                        // Create the inner div element for the feedback header 
+                        const feedbackHeaderDiv = document.createElement("div");
+                        feedbackHeaderDiv.setAttribute("id", "feedback-label");
+                        feedbackHeaderDiv.innerHTML = "AI-Feedback:";
+                        thiz.outputFeedbackDiv2.appendChild(feedbackHeaderDiv);
+                        thiz.outputFeedbackDiv2.firstChild.style.textDecoration = "underline";
+                        thiz.outputFeedbackDiv2.firstChild.style.marginBottom = "20px";
+                        thiz.outputFeedbackDiv2.firstChild.style.fontSize = "large";
+
+                        // Create a new element to display the feedback
+                        const feedbackElement = document.createElement('div');
+                        feedbackElement.innerHTML = replaceNewlinesWithBr(feedback);
+
+                        // Append the feedback element below the code field
+                        thiz.outputFeedbackDiv2.appendChild(feedbackElement);
+                    }else {
+                        console.error("Error: 'choices' field is missing or empty in the API response.");
+                        alert("Error when retrieving feedback: 'choices' field not available or empty.");
                     }
-
-                    // Create the inner div element for the feedback header 
-                    const feedbackHeaderDiv = document.createElement("div");
-                    feedbackHeaderDiv.setAttribute("id", "feedback-label");
-                    feedbackHeaderDiv.innerText = "AI-Feedback:";
-                    thiz.outputFeedbackDiv2.appendChild(feedbackHeaderDiv);
-                    thiz.outputFeedbackDiv2.firstChild.style.textDecoration = "underline";
-                    thiz.outputFeedbackDiv2.firstChild.style.marginBottom = "20px";
-                    thiz.outputFeedbackDiv2.firstChild.style.fontSize = "large";
-
-                    // Create a new element to display the feedback
-                    const feedbackElement = document.createElement('div');
-                    feedbackElement.innerHTML = replaceNewlinesWithBr(feedback);
-
-                    // Append the feedback element below the code field
-                    thiz.outputFeedbackDiv2.appendChild(feedbackElement);
                 })
                 .catch(error => {
                     console.error('Error:', error);
-                    alert('Fehler beim Anfordern der API: ' + error);
+                    alert('Error when requesting the API:  ' + error);
                 });
             }
+            
             thiz.outputFeedbackDiv2.classList.add('has-content');
         };
     }; 
@@ -2436,16 +2369,19 @@ class InteractiveCell extends BaseCell {
             const div = document.createElement("div");
             div.innerHTML = result;
             pre.appendChild(div);
+            this.outputCodeDiv.classList.add('has-content');
         } else {
             // If nothing is present, hide the element.
             pre.style.visibility = "hidden";
+             // If no output, hide the code output div
+            this.outputCodeDiv.classList.remove('has-content');
         }
 
         // Add output under interactive div
         this.outputCodeDiv.appendChild(pre);
 
         // Place the graphics onto the page
-        if (graphFigure) {
+        if (graphFigure.children.length>0) {
 
             if (this.options['fig-cap']) {
                 // Create figcaption element
@@ -2456,6 +2392,10 @@ class InteractiveCell extends BaseCell {
             }
 
             this.outputGraphDiv.appendChild(graphFigure);
+            this.outputGraphDiv.classList.add('has-content');
+        }
+        else {
+            this.outputGraphDiv.classList.remove('has-content');
         }
 
         // Re-enable execution
@@ -2512,16 +2452,19 @@ class InteractiveCell extends BaseCell {
             const div = document.createElement("div");
             div.innerHTML = result;
             pre.appendChild(div);
+            this.outputCodeDiv2.classList.add('has-content');
         } else {
             // If nothing is present, hide the element.
             pre.style.visibility = "hidden";
+            // If no output, hide the code output div
+            this.outputCodeDiv2.classList.remove('has-content');
         }
 
         // Add output under interactive div
         this.outputCodeDiv2.appendChild(pre);
 
         // Place the graphics onto the page
-        if (graphFigure) {
+        if (graphFigure.children.length>0) {
 
             if (this.options['fig-cap']) {
                 // Create figcaption element
@@ -2532,6 +2475,9 @@ class InteractiveCell extends BaseCell {
             }
 
             this.outputGraphDiv2.appendChild(graphFigure);
+            this.outputGraphDiv2.classList.add('has-content');
+        } else {
+            this.outputGraphDiv2.classList.remove('has-content');
         }
 
         // Re-enable execution
