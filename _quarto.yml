@@ -1,0 +1,19 @@
+project:
+  type: website
+  title: Python Tutorial 
+
+website:
+  navbar:
+    right:
+      - href: ../_site/index.html
+        text: English
+  search: false
+lang: en
+
+format:
+  html:
+    grid:
+      sidebar-width: 250px
+      body-width: 1600px
+      margin-width: 250px
+      gutter-width: 1.5em
